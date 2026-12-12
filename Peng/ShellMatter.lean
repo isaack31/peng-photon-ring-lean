@@ -26,38 +26,19 @@ theorem second (b R d : ℝ) (hr : 9 < r) :
     HasDerivAt (dA b R d)
       ((270-28*r)/r^4 * H b R d r + 2*dF r*deriv (H b R d) r +
         F r * deriv (deriv (H b R d)) r) r := by
-  have hp : 0 < r := by linarith
-  have i := hasDerivAt_id' r
-  have f₂ : HasDerivAt dF ((270 - 28*r)/r^4) r := by
-    have hz : (fun y : ℝ => y^3) r ≠ 0 := by dsimp; positivity
-    apply (((i.const_mul 14).sub_const 90).div (i.pow 3) hz).congr_deriv
-    norm_num
-    field_simp
-    ring
   have h₂ := ((contDiff_infty_iff_deriv.mp
     (contDiff_infty_iff_deriv.mp (smooth b R d)).2).1 r).hasDerivAt
-  apply ((f₂.mul (H_deriv b R d r)).add ((F_deriv hr).mul h₂)).congr_deriv
+  apply (((dF_deriv hr).mul (H_deriv b R d r)).add ((F_deriv hr).mul h₂)).congr_deriv
   ring
 
 theorem density (hb : 0 < b) (R d : ℝ) (hr : 9 < r) :
-    (matter b R d r).rho = 45/r^4 := by
-  have hp : 0 < r := by linarith
-  have ha : 0 < A b R d r := mul_pos (F_pos hr) (H_pos hb R d r)
-  unfold matter
-  rw [density_reduction _ _ _ _ _ hp ha]
-  unfold F dF
-  field_simp
-  ring
+    (matter b R d r).rho = 45/r^4 :=
+  density_of_F _ _ hr (mul_pos (F_pos hr) (H_pos hb R d r))
 
 theorem radial_sum (hb : 0 < b) (R d : ℝ) (hr : 9 < r) :
     (matter b R d r).rho + (matter b R d r).radial =
-      F r * deriv (H b R d) r / (r * H b R d r) := by
-  have hp : 0 < r := by linarith
-  have hf := F_pos hr
-  have hh := H_pos hb R d r
-  simp only [matter, einstein, A, dA]
-  field_simp
-  ring
+      F r * deriv (H b R d) r / (r * H b R d r) :=
+  radial_sum_of_product _ _ hr (H_pos hb R d r)
 
 theorem inside_shell (hb : 0 < b) (hR : 15 < R) (hd : 0 < d)
     (hi : R < r ∧ r < R + d) :
@@ -70,17 +51,10 @@ theorem inside_shell (hb : 0 < b) (hR : 15 < R) (hd : 0 < d)
 /-- The static frame stress is exactly the Maxwell stress, including both joins. -/
 theorem off_shell (hb : 0 < b) (hd : 0 < d) (hr : 9 < r) (ho : r ≤ R ∨ R + d ≤ r) :
     matter b R d r = ⟨45/r^4, -(45/r^4), 45/r^4⟩ := by
-  have hp : 0 < r := by linarith
-  have hh := H_pos hb R d r
-  have hf := F_pos hr
   obtain ⟨h₁, h₂⟩ := flat b hd ho
   unfold matter
   rw [(second b R d hr).deriv]
-  simp only [A, dA, h₁, h₂, mul_zero, add_zero, einstein, Stress.mk.injEq]
-  have h9 : 0 < r-9 := by linarith
-  have h5 : 0 < r-5 := by linarith
-  unfold F dF
-  refine ⟨?_, ?_, ?_⟩ <;> field_simp <;> ring
+  simpa only [A, dA, h₁, h₂, mul_zero, add_zero] using maxwell_of_flat hr (H_pos hb R d r)
 
 theorem conditions_iff (hb : 0 < b) (hR : 15 < R) (hd : 0 < d) (hr : 9 < r) :
     (matter b R d r).usualConditions ↔ r ≤ R ∨ R + d ≤ r := by

@@ -44,24 +44,32 @@ theorem density_reduction (f df a da dda : ℝ) (hr : 0 < r) (ha : 0 < a) :
   field_simp
   ring
 
-theorem density (hb : 0 < b) (hr : 9 < r) :
-    (matter b r).rho = 45/r^4 := by
+/-- The density of the common radial metric is independent of the lapse. -/
+theorem density_of_F {a : ℝ} (da dda : ℝ) (hr : 9 < r) (ha : 0 < a) :
+    (einstein r (F r) (dF r) a da dda).rho = 45/r^4 := by
   have hp : 0 < r := by linarith
-  have ha : 0 < A b r := mul_pos (F_pos hr) (H_pos hb r)
-  unfold matter
   rw [density_reduction _ _ _ _ _ hp ha]
   unfold F dF
   field_simp
   ring
 
-theorem radial_sum (hb : 0 < b) (hr : 9 < r) :
-    (matter b r).rho + (matter b r).radial = F r * dH b r / (r * H b r) := by
+/-- For A = F h only the first derivative of h enters the radial null sum. -/
+theorem radial_sum_of_product {h : ℝ} (dh dda : ℝ) (hr : 9 < r) (hh : 0 < h) :
+    let s := einstein r (F r) (dF r) (F r * h) (dF r * h + F r * dh) dda
+    s.rho + s.radial = F r * dh / (r * h) := by
   have hp : 0 < r := by linarith
   have hf := F_pos hr
-  have hh := H_pos hb r
-  simp only [matter, einstein, A, dA]
+  simp only [einstein]
   field_simp
   ring
+
+theorem density (hb : 0 < b) (hr : 9 < r) :
+    (matter b r).rho = 45/r^4 :=
+  density_of_F _ _ hr (mul_pos (F_pos hr) (H_pos hb r))
+
+theorem radial_sum (hb : 0 < b) (hr : 9 < r) :
+    (matter b r).rho + (matter b r).radial = F r * dH b r / (r * H b r) :=
+  radial_sum_of_product _ _ hr (H_pos hb r)
 
 theorem outside_nec_fails (hb : 0 < b) (hr : 15 < r) :
     (matter b r).rho + (matter b r).radial < 0 := by
@@ -70,12 +78,24 @@ theorem outside_nec_fails (hb : 0 < b) (hr : 15 < r) :
   exact div_neg_of_neg_of_pos (mul_neg_of_pos_of_neg (F_pos he) (dH_negative hb hr))
     (mul_pos (by linarith) (H_pos hb r))
 
+/-- A positive, constant time rescaling leaves the Maxwell stress unchanged.
+    Only the value and the first two derivatives at the chosen point enter. -/
+theorem maxwell_of_flat {h : ℝ} (hr : 9 < r) (hh : 0 < h) :
+    einstein r (F r) (dF r) (F r * h) (dF r * h) ((270 - 28*r)/r^4 * h) =
+      ⟨45/r^4, -(45/r^4), 45/r^4⟩ := by
+  have hp : 0 < r := by linarith
+  have h9 : 0 < r-9 := by linarith
+  have h5 : 0 < r-5 := by linarith
+  simp only [einstein, Stress.mk.injEq, F, dF]
+  refine ⟨?_, ?_, ?_⟩ <;> field_simp <;> ring
+
 theorem ring_matter (hb : 0 < b) :
     matter b 15 = ⟨1/1125, -1/1125, 1/1125⟩ := by
   unfold matter
   rw [(dA_ring b).deriv]
-  norm_num [einstein, A, dA, H, F, dF, dH]
-  refine ⟨?_, ?_, ?_⟩ <;> field_simp <;> ring
+  have h := maxwell_of_flat (show (9:ℝ) < 15 by norm_num) (H_pos hb 15)
+  norm_num [A, dA, H, dH] at h ⊢
+  exact h
 
 theorem ring_conditions (hb : 0 < b) : (matter b 15).usualConditions := by
   rw [ring_matter hb]

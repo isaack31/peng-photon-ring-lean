@@ -15,24 +15,18 @@ variable {b R d a c : ℝ} {x φ : ℝ → ℝ}
 theorem equatorial_speed (hb : 0 < b) (hR : 15 < R) (hd : 0 < d)
     (hr : 9 < x a) (hc : normSq (metric b R d) (equatorial x φ) a ≤ 0) :
     |deriv φ a| ≤ Real.sqrt (Shell.V b R d 15) := by
-  let w := deriv φ a
   change pair (metric b R d) (equatorial x φ a) (fun i => velocity (equatorial x φ) i a)
     (fun i => velocity (equatorial x φ) i a) ≤ 0 at hc
   rw [pair_formula] at hc
   simp [velocity, coord, equatorial] at hc
   have hf := F_pos hr
   have hrad : 0 ≤ (F (x a))⁻¹ * (deriv x a)^2 := by positivity
-  have hω : (x a)^2 * w^2 ≤ Shell.A b R d (x a) := by
-    unfold w
+  have hr' : 0 < x a := by linarith
+  have bound : (deriv φ a)^2 ≤ Shell.V b R d (x a) := by
+    apply (le_div_iff₀' (by positivity : 0 < (x a)^2)).mpr
     linarith only [hc, hrad]
-  have hw := Real.sqrt_pos.mpr (Shell.V_pos hb R d (show (9:ℝ) < 15 by norm_num))
-  change |w| ≤ _
-  by_cases hz : w = 0
-  · simp [hz]
-  have h := Shell.causal_period hb hR hd _ w hr hz hω
-  unfold Shell.period at h
-  have hi := (div_le_div_iff₀ hw (abs_pos.mpr hz)).mp h
-  exact le_of_mul_le_mul_left hi (by positivity)
+  rw [← Real.sqrt_sq_eq_abs]
+  exact Real.sqrt_le_sqrt (bound.trans (Shell.le_at_ring hb hR hd hr))
 
 structure Circuit (b R d a c : ℝ) (x φ : ℝ → ℝ) : Prop where
   ordered : a ≤ c
@@ -42,6 +36,21 @@ structure Circuit (b R d a c : ℝ) (x φ : ℝ → ℝ) : Prop where
   causal : ∀ᵐ t : ℝ, t ∈ Ioo a c → normSq (metric b R d) (equatorial x φ) t ≤ 0
   winding : 2 * Real.pi ≤ |φ c - φ a|
 
+/-- An almost-everywhere upper bound on the derivative controls net
+displacement. Apply the same estimate to each orientation of the lift. -/
+private theorem displacement_le {w : ℝ} (hac : a ≤ c)
+    (hφ : AbsolutelyContinuousOnInterval φ a c)
+    (hs : ∀ᵐ t : ℝ, t ∈ Ioo a c → deriv φ t ≤ w) :
+    φ c - φ a ≤ (c-a)*w := by
+  have ht : AbsolutelyContinuousOnInterval (fun t => t) a c :=
+    LipschitzWith.id.lipschitzOnWith.absolutelyContinuousOnInterval
+  have hu : φ c - w*c ≤ φ a - w*a := by
+    apply Shell.ac_nonincrease hac (hφ.fun_sub (ht.const_mul w))
+    filter_upwards [hs, Shell.ac_ae_deriv hac hφ] with t hd h ht'
+    refine ⟨_, ?_, (h ht').sub ((hasDerivAt_id' t).const_mul w)⟩
+    simpa using sub_nonpos.mpr (hd ht')
+  linarith
+
 /-- Both senses of rotation, allowing stops and reversals. -/
 theorem winding_period (hb : 0 < b) (hR : 15 < R) (hd : 0 < d)
     (h : Circuit b R d a c x φ) : Shell.period b R d 15 ≤ c - a := by
@@ -50,25 +59,19 @@ theorem winding_period (hb : 0 < b) (hR : 15 < R) (hd : 0 < d)
   have hs : ∀ᵐ t : ℝ, t ∈ Ioo a c → |deriv φ t| ≤ w := by
     filter_upwards [h.causal] with t ht ht'
     exact equatorial_speed hb hR hd (h.exterior t (Ioo_subset_Icc_self ht')) (ht ht')
-  have ht : AbsolutelyContinuousOnInterval (fun t => t) a c :=
-    LipschitzWith.id.lipschitzOnWith.absolutelyContinuousOnInterval
-  have ha := Shell.ac_ae_deriv h.ordered h.angle
-  have he : |φ c - φ a| ≤ (c-a)*w := by
-    apply abs_le.mpr
-    constructor
-    · have hu : -φ c - w*c ≤ -φ a - w*a := by
-        apply Shell.ac_nonincrease h.ordered (h.angle.fun_neg.fun_sub (ht.const_mul w))
-        filter_upwards [hs, ha] with t h₁ h₂ h₃
-        refine ⟨_, ?_, (h₂ h₃).neg.sub ((hasDerivAt_id' t).const_mul w)⟩
-        linarith [(abs_le.mp (h₁ h₃)).1]
-      linarith
-    · have hu : φ c - w*c ≤ φ a - w*a := by
-        apply Shell.ac_nonincrease h.ordered (h.angle.fun_sub (ht.const_mul w))
-        filter_upwards [hs, ha] with t h₁ h₂ h₃
-        refine ⟨_, ?_, (h₂ h₃).sub ((hasDerivAt_id' t).const_mul w)⟩
-        linarith [(abs_le.mp (h₁ h₃)).2]
-      linarith
-  exact (div_le_iff₀ hw).mpr (h.winding.trans he)
+  apply (div_le_iff₀ hw).mpr
+  apply h.winding.trans
+  rw [abs_le]
+  constructor
+  · have lower : -φ c - -φ a ≤ (c-a)*w := by
+      apply displacement_le h.ordered h.angle.fun_neg
+      filter_upwards [hs] with t h₁ ht
+      rw [deriv.fun_neg]
+      exact neg_le.mpr (abs_le.mp (h₁ ht)).1
+    linarith
+  · apply displacement_le h.ordered h.angle
+    filter_upwards [hs] with t h₁ ht
+    exact (abs_le.mp (h₁ ht)).2
 
 /-- Elapsed static time for at least one full net winding. -/
 def durations (b R d : ℝ) : Set ℝ :=

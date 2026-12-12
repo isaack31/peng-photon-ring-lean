@@ -190,6 +190,23 @@ def conformal_precedents():
         check(f"conformal N={n}: squared ratio",
               -1/g[0, 0].subs(r, 3*M) - 3/(1+z)**(2*n))
 
+    # Two powers from Modesto & Rachwał (117). Differentiate in four
+    # dimensions before restricting to the photon ring. The power-five
+    # test makes no regularity assumption at the centre.
+    y = s.Symbol("y", positive=True)
+    for n in (4, 5):
+        c = 1 + y*(3*M/r)**n
+        g = s.diag(-c*f, c/f, c*r**2, c*r**2*s.sin(theta)**2)
+        _, ric = curvature(g, {r:3*M, theta:s.pi/2})
+        ein = ric - s.eye(4)*s.trace(ric)/2
+        if n == 4:
+            rho = 4*y*(y-2)/(27*M**2*(1+y)**3)
+            pr = -4*y/(9*M**2*(1+y)**3)
+        else:
+            rho = pr = 5*y*(y-4)/(36*M**2*(1+y)**3)
+        check(f"power {n}: all mixed Einstein components at the ring",
+              ein - s.diag(-rho, pr, -rho, -rho))
+
 
 if __name__ == "__main__":
     static_reduction()

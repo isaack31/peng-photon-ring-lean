@@ -20,29 +20,14 @@ variable {b : ℝ}
 theorem circular_null (hb : 0 < b) :
     let ω := Real.sqrt (V b 15)
     0 < ω ∧ -A b 15 + 15^2 * ω^2 = 0 ∧ dA b 15 = 2*15*ω^2 := by
-  have hp := V_pos hb (show (9:ℝ) < 15 by norm_num)
-  refine ⟨Real.sqrt_pos.mpr hp, ?_, ?_⟩
-  · rw [Real.sq_sqrt hp.le]
-    unfold V
-    ring
-  · rw [Real.sq_sqrt hp.le, at_ring]
-    norm_num [dA, dF, H, F, dH]
-    ring
+  have hr : (9:ℝ) < 15 := by norm_num
+  exact circular_of_stationary hr (A_deriv b hr) (V_pos hb hr) (ring_stationary b).deriv
 
 /-- This lower bound on periods also covers slower (timelike) circular
     trajectories, with either sign of nonzero angular velocity. -/
 theorem causal_period (hb : 0 < b) (r ω : ℝ) (hr : 9 < r) (hw : ω ≠ 0)
-    (hc : r^2 * ω^2 ≤ A b r) : period b 15 ≤ 2 * Real.pi / |ω| := by
-  have hr0 : 0 < r := by linarith
-  have hω : |ω| ≤ Real.sqrt (V b r) := by
-    apply Real.le_sqrt_of_sq_le
-    rw [sq_abs]
-    exact (le_div_iff₀ (by positivity : 0 < r^2)).mpr (by rwa [mul_comm])
-  have hmin : period b 15 ≤ period b r := by
-    by_cases h : r = 15
-    · rw [h]
-    · exact (fastest hb hr h).le
-  exact hmin.trans (div_le_div_of_nonneg_left (by positivity) (abs_pos.mpr hw) hω)
+    (hc : r^2 * ω^2 ≤ A b r) : period b 15 ≤ 2 * Real.pi / |ω| :=
+  causal_period_of_bound hr hw hc (le_at_ring hb hr)
 
 /-- All quantities refer to a single value of b. This includes actual
     derivatives, global minimization and the exterior energy caveat. -/
@@ -87,27 +72,17 @@ theorem certificate (hb : 0 < b) : RingCertificate b where
 theorem counterexample :
     RingCertificate 4 ∧ ratio 4 = Real.sqrt 3 / 2 ∧ period 4 15 < circumference 15 := by
   have hb : (0 : ℝ) < 4 := by norm_num
-  have h : ratio 4 < 1 := (violation_iff hb).mpr (by norm_num)
-  refine ⟨certificate hb, ?_, ?_⟩
-  · have hs := ratio_sq hb
-    have hp := ratio_pos hb
-    have h3 := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3)
-    have h0 := Real.sqrt_nonneg 3
-    nlinarith
-  · exact (div_lt_one (by unfold circumference; positivity : 0 < circumference 15)).mp h
+  refine ⟨certificate hb, (ratio_formula 4).trans ringRatio_four, ?_⟩
+  exact (div_lt_one (by unfold circumference; positivity : 0 < circumference 15)).mp
+    ((violation_iff hb).mpr (by norm_num))
 
 /-- In particular, replacing 1 in the proposed lower bound with a smaller
     positive universal constant cannot repair it in this reduced model. -/
 theorem arbitrarily_small (ε : ℝ) (hε : 0 < ε) :
     ∃ b : ℝ, RingCertificate b ∧ 0 < ratio b ∧ ratio b < ε := by
-  let b := 15 / (4 * ε^2)
-  have hb : 0 < b := by unfold b; positivity
-  refine ⟨b, certificate hb, ratio_pos hb, ?_⟩
-  have hs : ratio b ^ 2 < ε^2 := by
-    rw [ratio_sq hb, div_lt_iff₀ (by positivity)]
-    have hid : b * (4 * ε^2) = 15 := div_mul_cancel₀ _ (by positivity)
-    nlinarith [sq_pos_of_pos hε]
-  nlinarith [ratio_pos hb]
+  obtain ⟨b, hb, hs⟩ := ringRatio_small ε hε
+  rw [← ratio_formula] at hs
+  exact ⟨b, certificate hb, ratio_pos hb, hs⟩
 
 namespace Shell
 
@@ -149,14 +124,7 @@ theorem certificate (hb : 0 < b) (hR : 15 < R) (hd : 0 < d) : Certificate b R d 
   horizon := horizon hb R d
   jets := fun _ h => ⟨F_deriv h, A_deriv b R d h, (second b R d h).differentiableAt⟩
   geodesic := geodesic hb hR hd
-  stationary := by
-    intro r hr
-    obtain ⟨left, at15, right⟩ := derivative_sign hb hR hd hr
-    refine ⟨fun h => ?_, at15⟩
-    rcases lt_trichotomy r 15 with hl | he | hg
-    · exact False.elim ((left hl).ne' h)
-    · exact he
-    · exact False.elim ((right hg).ne h)
+  stationary := fun _ hr => stationary_iff hb hR hd hr
   unique := fun _ h ne => fastest hb hR hd h ne
   minimal := causal_period hb hR hd
   density := by
@@ -167,8 +135,8 @@ theorem certificate (hb : 0 < b) (hR : 15 < R) (hd : 0 < d) : Certificate b R d 
   conditions := fun _ hr => conditions_iff hb hR hd hr
   observers := fun _ hr ho => observers hb hd hr ho
   exotic := fun _ hi => inside_shell hb hR hd hi
-  ratio_sq := by rw [ratio_eq b hR hd, Peng.ratio_sq hb]
-  threshold := by rw [ratio_eq b hR hd, violation_iff hb]
+  ratio_sq := by rw [ratio_formula b hR hd, ringRatio_sq hb]
+  threshold := by rw [ratio_formula b hR hd, ringRatio_lt_one hb]
 
 theorem counterexample (hR : 15 < R) (hd : 0 < d) :
     Certificate 4 R d ∧ (matter 4 R d 15).usualConditions ∧
@@ -176,7 +144,7 @@ theorem counterexample (hR : 15 < R) (hd : 0 < d) :
   have hc := certificate (show (0:ℝ) < 4 by norm_num) hR hd
   have h := hc.threshold.mpr (by norm_num)
   exact ⟨hc, (hc.conditions 15 (by norm_num)).mpr (Or.inl hR.le),
-    (ratio_eq 4 hR hd).trans Peng.counterexample.2.1,
+    (ratio_formula 4 hR hd).trans ringRatio_four,
     (div_lt_one (by unfold circumference; positivity : 0 < circumference 15)).mp h⟩
 
 /-- A single amplitude works for every admissible position and width. -/
@@ -184,11 +152,11 @@ theorem arbitrarily_small (ε : ℝ) (hε : 0 < ε) :
     ∃ b : ℝ, 0 < b ∧ ∀ R d : ℝ, 15 < R → 0 < d →
       Certificate b R d ∧ (matter b R d 15).usualConditions ∧
       0 < ratio b R d ∧ ratio b R d < ε := by
-  obtain ⟨b, hc, hp, hs⟩ := Peng.arbitrarily_small ε hε
-  refine ⟨b, hc.positive, fun R d hR hd => ?_⟩
-  have cert := certificate hc.positive hR hd
-  rw [ratio_eq b hR hd]
-  exact ⟨cert, (cert.conditions 15 (by norm_num)).mpr (Or.inl hR.le), hp, hs⟩
+  obtain ⟨b, hb, hs⟩ := ringRatio_small ε hε
+  refine ⟨b, hb, fun R d hR hd => ?_⟩
+  have cert := certificate hb hR hd
+  rw [ratio_formula b hR hd]
+  exact ⟨cert, (cert.conditions 15 (by norm_num)).mpr (Or.inl hR.le), ringRatio_pos hb, hs⟩
 
 end Shell
 

@@ -1,60 +1,68 @@
-# Période des photons et couronne de matière éloignée
+# A photon-ring period bound and a distant shell of anisotropic stress
 
-[Manuscrit anglais, 6 pages](output/pdf/photon-ring.pdf) · [Certificats Lean](Peng.lean) · [Contre-expertise physique](EXPERTISE.md) · [Antériorités](ANTERIORITES.md)
+Emile BUNEL HORRIERE · Research preprint · 12 December 2026
 
-**Résultat proposé.** La [conjecture (19) de Peng, p. 4, v1 du 4 décembre 2026](https://arxiv.org/pdf/2612.07848v1#page=4) demande si une densité comobile non négative sur l’orbite suffit à garantir $T_{\min}\ge L_{\rm ph}$. Sous cette lecture littérale, la réponse est négative. L’exemple est statique et sphérique à deux fonctions indépendantes. Les résultats pour la sous-classe à une fonction, Kerr–Newman et Gürses–Gürsey restent intacts.
+[Paper](output/pdf/photon-ring.pdf) · [Comparison with the 2016 metrics](output/pdf/comparison-en.pdf) · [Lean proofs](Peng.lean) · [Software archive 1.1.0](https://doi.org/10.5281/zenodo.25117553) · [Français](README.fr.md)
 
-## La couronne lisse
+Does nonnegative energy density at a photon ring imply that its shortest orbital period measured at infinity is at least its proper circumference? [Peng's conjecture (19)](https://arxiv.org/pdf/2612.07848v1#page=4) asks this for stationary axisymmetric black holes, in units with $G=c=1$.
 
-On fixe la masse ADM à 7, l’horizon à 9 et l’unique rayon photonique extérieur à 15. Pour tout $b>0$, toute position $R>15$ et toute largeur en rayon aréal $d>0$, la famille donne
+The example here is static and spherically symmetric. Its ADM mass, electric charge, horizon area and photon-ring circumference stay fixed. A smooth shell of anisotropic stress changes the rate of the inner clock relative to infinity. With amplitude $b>0$, the period-to-circumference ratio is
 
 $$
-\frac{T_{\min}}{L_{\rm ph}}=\sqrt{\frac{15}{4(1+b)}}.
+\frac{T_{\min}}{L_{\mathrm{ph}}}=\sqrt{\frac{15}{4(1+b)}}.
 $$
 
-À $b=4$, le résultat exact est $\sqrt{3}/2$. On peut le rendre arbitrairement petit, uniformément en $R,d$. La période utilise l’horloge normalisée à l’infini et la circonférence est propre à l’orbite. La vitesse locale de la lumière reste égale à 1.
+At $b=4$ the ratio is $\sqrt{3}/2$. For any $\varepsilon>0$, choosing $b=15/(4\varepsilon^2)$ makes the ratio smaller than $\varepsilon$ for every shell location $R>15$ and width $d>0$.
 
-| Région extérieure | Matière effective |
-|---|---|
-| $9<r\le R$ et $r\ge R+d$ | Tenseur de Maxwell. Les conditions nulle, faible, dominante et forte sont toutes satisfaites, bords compris. |
-| $R<r<R+d$ | La densité statique reste positive. La pression radiale vérifie $\rho+p_r<0$, donc les quatre conditions échouent. |
+## Physical scope
 
-Le profil se raccorde à tous les ordres. Un changement constant d’échelle du temps ne supprime pas le décalage entre les deux régions. La couronne peut se trouver arbitrairement loin. Il n’existe ici aucune preuve d’une réalisation microscopique stable des pressions supplémentaires. L’hypothèse nulle radiale sur tout l’extérieur de l’orbite rétablit la borne si la masse de Misner–Sharp est non négative à l’orbite.
+The outer horizon is at areal radius 9 and the unique exterior photon sphere is at 15. The effective static density obeys $8\pi\rho=45/r^4$ throughout the exterior.
 
-## Ce que Lean vérifie
+| Region | Energy conditions |
+| --- | --- |
+| From just outside the horizon through $R$, and from $R+d$ to infinity | The null, weak, dominant and strong conditions hold. The effective stress is Maxwell stress. |
+| Open shell $R<r<R+d$ | The radial null sum $\rho+p_r$ is strictly negative. All four conditions fail. |
 
-Le [certificat principal](Peng.lean#L203) lie toutes les conclusions aux mêmes paramètres. `Peng.Verified.counterexample` donne le cas $b=4$ et `Peng.Verified.arbitrarily_small` la famille uniforme en $R,d$. Les hypothèses sur les paramètres sont $b>0$, $R>15$ et $d>0$. La preuve n’utilise aucun résultat calculé par Python.
+The construction addresses the literal local-density hypothesis. It leaves Peng's theorems for the one-function static metric, Kerr–Newman and Gürses–Gürsey rings intact. The residual stress has no established stable microscopic source. The local speed of light remains one.
 
-| Conclusion | Preuve |
-|---|---|
-| Profil lisse, décroissance, raccords et réduction sphérique | [Profil](Peng/ShellProfile.lean) · [Matière](Peng/ShellMatter.lean) · [Potentiel](Peng/Shell.lean) |
-| Dans la carte statique $r>9$, $\sin\theta\ne0$, dérivées de la métrique, inverse, 64 symboles de Christoffel et 16 composantes mixtes de Ricci et d’Einstein | [Métrique](Peng/Chart.lean) · [Connexion](Peng/Connection.lean) · [Courbure](Peng/Ricci.lean) |
-| Observateur statique unitaire et vecteur propre, densité positive pour tout observateur unitaire sur les plateaux, vecteur nul explicite de contraction négative dans la couronne | [Observateurs](Peng/Observers.lean) |
-| Cercle géodésique nul à 15, retour à la même direction après un tour et minimum atteint sur les parcours équatoriaux extérieurs absolument continus paramétrés par le temps statique, même à rayon variable | [Orbite](Peng/Orbit.lean) · [Sphère et changement de carte](Peng/Overlap.lean) · [Durée minimale](Peng/Winding.lean) |
-| Cône futur, non-franchissement pour les courbes localement absolument continues, existence de rayons sortants de paramètre affine futur illimité | [Causalité](Peng/Causal.lean) · [Rayons](Peng/Escape.lean) |
-| Raccord conforme, bord nul à $x=1/r=0$, plongement ouvert du modèle entier, passé du bord égal à $r>9$ et frontière égale à $r=9$ | [Métrique conforme](Peng/Conformal.lean) · [Courbes et topologie](Peng/Global.lean) · [Plongement et horizon](Peng/Completion.lean) |
+[Modesto and Rachwał (2016)](https://arxiv.org/pdf/1605.04173v1#page=21) and [Bambi, Modesto and Rachwał (2016)](https://arxiv.org/pdf/1611.00865v1#page=5) supplied conformal metrics from which arbitrarily small ratios also follow when interpreted in general relativity. The sign of the effective density is discussed in [Lan, Miao and Zang (2022), Eq. (78)](https://link.springer.com/article/10.1140/epjc/s10052-022-10200-8#Equ78).
 
-La construction est en coordonnées sur $\mathbb R_v\times(0,\infty)_r\times S^2$. Une courbe causale est localement absolument continue et respecte le cône futur presque partout. Pour atteindre le bord choisi, elle doit converger dans l’espace ambiant vers une direction et un temps retardé finis à $x=0$. La preuve établit l’équivalence entre ce critère et l’arrivée à la frontière de l’image du plongement. Elle ne classe pas tous les prolongements de l’espace-temps.
+At fixed mass the conformal family changes the circumference at constant period. The shell family changes the period at constant circumference and keeps the entire violation region arbitrarily far from the ring. Sections 5 and 6 of the paper derive the comparison. No claim of priority is made.
 
-Les composantes de `Stress` incluent $8\pi$. Les formules réduites sont toujours des définitions, et [`metric_einstein`](Peng/Ricci.lean#L166) montre qu’elles coïncident avec la contraction de la courbure calculée depuis la métrique de la couronne. La preuve du tenseur porte sur la carte statique hors axe. La rotation des plans par symétrie, le cadre abstrait des variétés lorentziennes, l’interprétation physique, les estimations intégrales et la comparaison aux géométries conformes antérieures restent dans le [texte](paper/photon-ring.tex). [SymPy](check_geometry.py) contrôle indépendamment plusieurs calculs, dont le tenseur en coordonnées entrantes et la décomposition de Maxwell.
+## Formal results
 
-La [première famille rationnelle](NOTE.md) et sa [relecture](RELECTURE.md) sont conservées pour comparaison. Le défaut en $r=14{,}5$ et la violation à tout $r>15$ concernent cette première famille. La couronne remplace entièrement son profil temporel.
+| Claim | Lean entry point |
+| --- | --- |
+| Exact example and uniform small ratios for the same metric and matter model | [`Peng.Verified.counterexample` and `arbitrarily_small`](Peng.lean#L243) |
+| The four conditions hold exactly outside the open shell, uniformly in its position and width | [`Peng.Comparison.shell_localization`](ConformalComparison.lean) |
+| Connection, Ricci tensor and mixed Einstein tensor on the regular exterior chart | [Chart](Peng/Chart.lean), [connection](Peng/Connection.lean), [curvature](Peng/Ricci.lean#L166) |
+| Static and moving observers, radial null witness | [Observers](Peng/Observers.lean) |
+| Unique circular null geodesic and minimum over exterior equatorial windings of variable radius | [Orbit](Peng/Orbit.lean), [winding](Peng/Winding.lean) |
+| Barrier for causal curves, escaping rays, conformal end and event horizon | [Causality](Peng/Causal.lean), [escape](Peng/Escape.lean), [completion](Peng/Completion.lean) |
+| Conformal profiles, ring stress, areal-radius obstruction and angular null sum | [`Peng.Comparison`](ConformalComparison.lean) |
+| A sufficient exterior condition in static spherical symmetry | [`PengReview.exterior_condition_suffices`](RelecturePeng.lean#L103) |
+
+For the shell, Lean computes the tensor from the metric on the chart $r>9$, $\sin\theta\ne0$. The causal argument uses locally absolutely continuous curves and the specified future end at $1/r=0$ in the ingoing model. The geometric interpretation, rotation to an equatorial plane and integral estimates are analytic arguments in the paper.
+
+For the 2016 comparison, Lean differentiates the conformal profiles and evaluates reduced stress formulas. [A four-dimensional calculation](check_geometry.py) and [a spherical reduction in proper radial distance](check_comparison.py) check the curvature formulas independently of Lean. The reduced conformal formulas are the boundary of this formalization.
 
 ## Reproduction
 
-Utiliser Lean et Mathlib 4.24.0, avec [Elan](https://lean-lang.org/install/) et [uv](https://docs.astral.sh/uv/). Les versions Lean et les révisions des dépendances sont fixées dans le dépôt. Depuis la racine, télécharger les modules nécessaires puis exécuter les contrôles.
+Use Git, [Elan](https://github.com/leanprover/elan), a POSIX shell and [uv](https://docs.astral.sh/uv/). The repository pins Lean and Mathlib 4.24.0 and SymPy 1.14.0. From the repository root, download the required Mathlib cache and run the checks.
 
 ```sh
 lake exe cache get Mathlib.Analysis.BoundedVariation Mathlib.Analysis.Calculus.ContDiff.Operations Mathlib.Analysis.Calculus.Deriv.Add Mathlib.Analysis.Calculus.Deriv.Inv Mathlib.Analysis.Calculus.Deriv.Inverse Mathlib.Analysis.Calculus.Deriv.MeanValue Mathlib.Analysis.Calculus.Deriv.Pow Mathlib.Analysis.SpecialFunctions.ExpDeriv Mathlib.Analysis.SpecialFunctions.SmoothTransition Mathlib.Analysis.SpecialFunctions.Sqrt Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv Mathlib.MeasureTheory.Function.AbsolutelyContinuous Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus Mathlib.MeasureTheory.Measure.Lebesgue.Basic Mathlib.Tactic.FieldSimp Mathlib.Tactic.FunProp Mathlib.Tactic.GCongr Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Tactic.Positivity Mathlib.Tactic.Ring Mathlib.Topology.Algebra.Order.Field
 ./verify.sh
 ```
 
-Si le compilateur local est dépourvu des bibliothèques statiques nécessaires à la liaison de l’exécutable de cache, après récupération des dépendances, on peut remplacer `lake exe cache get` par `lake env lean --run .lake/packages/mathlib/Cache/Main.lean get` avec la même liste de modules. Sans uv, utiliser Python 3.10 ou plus récent avec SymPy 1.14.0 installé.
+If the local toolchain lacks the static libraries needed by `lake exe cache`, use `lake env lean --run .lake/packages/mathlib/Cache/Main.lean get` with the same module list after fetching the dependencies. Without uv, install SymPy 1.14.0 in the active Python 3.10+ environment.
 
-La commande `./verify.sh` reconstruit le projet en traitant les avertissements comme des erreurs. Elle exécute les [67 contrôles d’axiomes](Audit.lean), les [3 contrôles complémentaires](RelecturePeng.lean) puis les 38 vérifications symboliques. Seuls `propext`, `Classical.choice` et `Quot.sound` sont admis par les audits. Les 21 modules du projet ont été recompilés dans un répertoire vierge avec les dépendances verrouillées.
+The build treats Lean warnings as errors. [Audit.lean](Audit.lean) and [RelecturePeng.lean](RelecturePeng.lean) check 81 declarations against the allow-list `propext`, `Classical.choice`, `Quot.sound`. The two principal shell theorems are also checked for dependencies on 13 declarations of the earlier rational model. The two SymPy scripts perform 40 and 47 exact checks, respectively.
 
-Le PDF se reconstruit séparément avec Tectonic et ReportLab via `uv run --script paper/render.py`. Le script génère le graphique vectoriel puis compile le [source LaTeX](paper/photon-ring.tex). Le rendu ne fait pas partie du certificat.
+With Tectonic installed, run `uv run --script paper/render.py` to rebuild the English paper and both comparison notes. The vector plots come from the analytic functions. Use `--sources DIR` to export the English LaTeX source and its figure files.
 
-## Statut au 12 décembre 2026
+## Authorship and licensing
 
-Document de travail en attente d’une relecture scientifique indépendante. OpenAI Codex et GPT-6.3 Astra ont contribué à la construction, au raisonnement, à la recherche bibliographique, au code, à la rédaction et aux relectures. Une autre réfutation se déduit de métriques publiées dès 2016, avec une correction du signe de la densité disponible dès 2021. Aucune priorité de découverte n’est revendiquée.
+The author directed the investigation, reviewed the outputs and used Lean to verify the formal statements. OpenAI Codex and GPT-6.3 Astra assisted with construction, reasoning, literature searches, programming, writing and review. An earlier draft received informal human review. This preprint has not undergone journal peer review.
+
+The [MIT license](LICENSE-CODE) covers the Lean sources and software scripts. The article, technical notes and their PDFs are separate from that software license. [All software versions](https://doi.org/10.5281/zenodo.25108626) are archived on Zenodo.

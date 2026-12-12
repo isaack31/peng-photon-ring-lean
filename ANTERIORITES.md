@@ -23,6 +23,14 @@ La [conjecture (19), p. 4, après les équations (15) à (18) des pages 3 et 4](
 
 **Apport à évaluer.** La couronne lisse maintient un rayon aréal extérieur global, une masse ADM, une charge, une aire d’horizon et une circonférence photonique fixes. L’intervalle ouvert des violations d’énergie peut être choisi indépendamment du rapport. En particulier, la présence de matière exotique reste nécessaire pour ce mécanisme. La petitesse de l’intégrale sur une seule traversée radiale ne démontre aucune condition d’énergie moyennée sur les géodésiques complètes.
 
+## Comparaison approfondie, version 1.1.0
+
+Pour le facteur (115), $z=1$ donne exactement $\sqrt{3}/2$ et une densité positive. La limite $z\to\infty$ donne déjà un rapport arbitrairement petit. Le facteur (110) donne lui aussi cette limite. L'exposant cinq dans (117) fournit même les quatre conditions sur l'orbite pour $(\ell/(3M))^5>4$. La régularité au centre pour cet exposant impair ne fait pas partie du résultat. Ces calculs prolongent l'analyse de la géométrie des articles de 2016.
+
+Dans ces exemples la condition nulle tangentielle échoue sur $2M<s<3M$. Le modèle à couronne permet de déplacer l'ensemble des violations au-delà de toute région finie choisie au préalable. Voir les [sections 5 et 6 du manuscrit](output/pdf/photon-ring.pdf) et la [note française](output/pdf/comparison-fr.pdf).
+
+Les [preuves de comparaison](ConformalComparison.lean) traitent les profils et les formules réduites. Le [contrôle symbolique](check_comparison.py) relie les formules au calcul de courbure. La version 1.1.0 ajoute onze déclarations au contrôle d'axiomes. Le décompte initial ci-dessous est conservé à titre historique.
+
 ## Contrôles de recherche
 
 - Le 11 décembre, première recherche par identifiant, DOI, titre, auteurs et formulations apparentées. [INSPIRE](https://inspirehep.net/literature/3238153), [OpenAlex](https://openalex.org/W7247755272) et [DataCite](https://api.datacite.org/dois/10.48550/arXiv.2612.07848) affichaient zéro citation indexée. Les vérifications sur HAL, Crossref, zbMATH, Zenodo, Figshare et ResearchGate n’ont pas identifié de réponse directe. Semantic Scholar a répondu HTTP 429. Les pages personnelles sont difficiles à attribuer de façon fiable.
@@ -40,7 +48,7 @@ Aucune réponse antérieure visant explicitement (19) n’a été retrouvée au 
 |---|---|---|
 | Géométrie et source | Astra a analysé le raccord lisse, les horizons et la source de Maxwell. Le profil retenu est linéaire en la fonction de transition. | Le prolongement conforme et la réalisation physique doivent être examinés par un spécialiste. |
 | Antériorités | Un agent a retrouvé les cas conformes. Codex a contrôlé les articles et recalculé $G^t{}_t$ avec SymPy. | Les travaux non indexés peuvent échapper à ces recherches. |
-| Formalisation | Reconstruction des 21 modules en dossier vierge. Le calcul du tenseur depuis la métrique, le plongement à l’infini et la frontière du passé causal sont désormais vérifiés en coordonnées. Les contrôles portent sur 70 déclarations Lean et 38 identités SymPy. | Les exemples conformes antérieurs, la théorie abstraite des variétés, la réduction des plans par symétrie et les estimations intégrales restent hors Lean. |
+| Formalisation | Version initiale 54eedbd, reconstruction de 21 modules en dossier vierge. Le calcul du tenseur depuis la métrique, le plongement à l’infini et la frontière du passé causal sont désormais vérifiés en coordonnées. Les contrôles portent sur 70 déclarations Lean et 38 identités SymPy. | Les exemples conformes antérieurs, la théorie abstraite des variétés, la réduction des plans par symétrie et les estimations intégrales restent hors Lean. |
 | Contre-lecture | Un relecteur IA distinct a vérifié la note, les quantificateurs, les signes et les estimations. Les précisions sur les jonctions et les rayons aréaux ont été intégrées et relues. | Il reste à faire évaluer le manuscrit par un humain compétent en relativité générale. |
 
 Ce document de travail n’a pas fait l’objet d’une évaluation scientifique par les pairs.

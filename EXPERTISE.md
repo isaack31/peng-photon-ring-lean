@@ -1,6 +1,6 @@
 # Jusqu’où va le contre-exemple à Peng ?
 
-Contre-expertise par agents IA, 12 décembre 2026. Aucun relativiste humain n’a rendu d’avis sur ce travail.
+Contre-expertise par agents IA, 12 décembre 2026. Cette note rapporte les objections des agents. Une version antérieure du manuscrit a reçu une relecture humaine informelle, sans rapport d’évaluation par les pairs.
 
 ## Verdict proposé
 

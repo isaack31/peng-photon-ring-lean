@@ -18,8 +18,7 @@ variable {b R d r : ℝ}
 
 theorem normalized (b R : ℝ) (hd : 0 < d) :
     Tendsto F atTop (𝓝 1) ∧ Tendsto (A b R d) atTop (𝓝 1) := by
-  have hf := (Peng.at_infinity b).1
-  refine ⟨hf, hf.congr' ?_⟩
+  refine ⟨F_at_infinity, F_at_infinity.congr' ?_⟩
   filter_upwards [eventually_ge_atTop (R+d)] with x hx
   rw [A, outer b hd hx, mul_one]
 
@@ -108,51 +107,44 @@ theorem derivative_sign (hb : 0 < b) (hR : 15 < R) (hd : 0 < d) (hr : 9 < r) :
         (mul_neg_of_neg_of_pos hn (by linarith)) (by positivity)) hh)
       (mul_nonpos_of_nonneg_of_nonpos (div_pos (F_pos hr) (by positivity)).le hn')
 
+theorem stationary_iff (hb : 0 < b) (hR : 15 < R) (hd : 0 < d) (hr : 9 < r) :
+    deriv (V b R d) r = 0 ↔ r = 15 := by
+  obtain ⟨left, at15, right⟩ := derivative_sign hb hR hd hr
+  exact ⟨fun h => le_antisymm (le_of_not_gt fun hg => (right hg).ne h)
+    (le_of_not_gt fun hl => (left hl).ne' h), at15⟩
+
 theorem geodesic (hb : 0 < b) (hR : 15 < R) (hd : 0 < d) :
     let ω := Real.sqrt (V b R d 15)
     0 < ω ∧ -A b R d 15 + 15^2 * ω^2 = 0 ∧ dA b R d 15 = 2*15*ω^2 := by
-  have hp := V_pos hb R d (show (9:ℝ) < 15 by norm_num)
-  refine ⟨Real.sqrt_pos.mpr hp, ?_, ?_⟩
-  · rw [Real.sq_sqrt hp.le]
-    unfold V
-    ring
-  · rw [Real.sq_sqrt hp.le, V, A, dA, (flat b hd (Or.inl hR.le)).1]
-    norm_num [dF, F]
-    ring
+  have hr : (9:ℝ) < 15 := by norm_num
+  exact circular_of_stationary hr (A_deriv b R d hr) (V_pos hb R d hr)
+    ((stationary_iff hb hR hd hr).mpr rfl)
+
+theorem strict_max (hb : 0 < b) (hR : 15 < R) (hd : 0 < d) (hr : 9 < r) (hne : r ≠ 15) :
+    V b R d r < V b R d 15 := by
+  rw [at_ring b hR hd]
+  exact strict_max_of_bound (H_pos hb R d r) (bounds hb R d r).2 hr hne
+
+theorem le_at_ring (hb : 0 < b) (hR : 15 < R) (hd : 0 < d) (hr : 9 < r) :
+    V b R d r ≤ V b R d 15 := by
+  by_cases h : r = 15
+  · rw [h]
+  · exact (strict_max hb hR hd hr h).le
 
 theorem fastest (hb : 0 < b) (hR : 15 < R) (hd : 0 < d) (hr : 9 < r) (hne : r ≠ 15) :
     period b R d 15 < period b R d r := by
-  have hp : 0 < r := by linarith
-  have hg : F r / r^2 < 4 / 3375 := by
-    apply sub_pos.mp
-    rw [gap_identity hr]
-    have hsq := sq_pos_of_ne_zero (sub_ne_zero.mpr hne)
-    have hq : 0 < 4*r^2 + 120*r - 675 := by nlinarith [sq_nonneg r]
-    exact div_pos (mul_pos hsq hq) (by positivity)
   apply div_lt_div_of_pos_left (by positivity) (Real.sqrt_pos.mpr (V_pos hb R d hr))
-  apply Real.sqrt_lt_sqrt (V_pos hb R d hr).le
-  rw [at_ring b hR hd]
-  calc
-    V b R d r = F r / r^2 * H b R d r := by unfold V A; ring
-    _ < 4 / 3375 * H b R d r := mul_lt_mul_of_pos_right hg (H_pos hb R d r)
-    _ ≤ 4 / 3375 * (1+b) := mul_le_mul_of_nonneg_left (bounds hb R d r).2 (by norm_num)
+  exact Real.sqrt_lt_sqrt (V_pos hb R d hr).le (strict_max hb hR hd hr hne)
 
 theorem causal_period (hb : 0 < b) (hR : 15 < R) (hd : 0 < d) (r ω : ℝ) (hr : 9 < r)
-    (hw : ω ≠ 0) (hc : r^2 * ω^2 ≤ A b R d r) : period b R d 15 ≤ 2*Real.pi/|ω| := by
-  have hp : 0 < r := by linarith
-  have hω : |ω| ≤ Real.sqrt (V b R d r) := by
-    apply Real.le_sqrt_of_sq_le
-    rw [sq_abs]
-    exact (le_div_iff₀ (by positivity : 0 < r^2)).mpr (by rwa [mul_comm])
-  have hmin : period b R d 15 ≤ period b R d r := by
-    by_cases h : r = 15
-    · rw [h]
-    · exact (fastest hb hR hd hr h).le
-  exact hmin.trans (div_le_div_of_nonneg_left (by positivity) (abs_pos.mpr hw) hω)
+    (hw : ω ≠ 0) (hc : r^2 * ω^2 ≤ A b R d r) : period b R d 15 ≤ 2*Real.pi/|ω| :=
+  causal_period_of_bound hr hw hc (le_at_ring hb hR hd hr)
+
+theorem ratio_formula (b : ℝ) (hR : 15 < R) (hd : 0 < d) : ratio b R d = ringRatio b := by
+  rw [ratio, period, at_ring b hR hd, ratio_from_potential]
 
 /-- Equality of the physical period ratios follows from the actual potentials. -/
 theorem ratio_eq (b : ℝ) (hR : 15 < R) (hd : 0 < d) : ratio b R d = Peng.ratio b := by
-  unfold ratio period Peng.ratio Peng.period
-  rw [at_ring b hR hd, Peng.at_ring]
+  rw [ratio_formula b hR hd, Peng.ratio_formula]
 
 end Peng.Shell

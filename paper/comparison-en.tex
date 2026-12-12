@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Emile BUNEL HORRIERE},pdftitle={Photon-ring periods in two static geometries}}
+\input{figures.tex}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\ph}{\mathrm{ph}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\src}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\newcommand{\proofs}{\href{https://doi.org/10.5281/zenodo.25117553}{\texttt{10.5281/zenodo.25117553}}}
+\setlength{\parskip}{3.5pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.055}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\begin{center}
+{\LARGE Photon-ring periods in two static geometries\par}
+\medskip
+Emile BUNEL HORRIERE\\[3pt]
+{\small Technical note, 12 December 2026}
+\end{center}
+
+\section{The same ratio at fixed mass}
+Let $T_{\min}$ be the shortest orbital period measured at infinity and $L_{\ph}$ the proper circumference of the corresponding photon ring. In units $G=c=1$, \src{2612.07848v1\#page=4}{Peng [1, Eq.~(19)]} asks whether nonnegative comoving energy density at the ring guarantees $\Pp=T_{\min}/L_{\ph}\ge1$.
+
+Two static spherical examples give exactly $\Pp=\sqrt3/2$. In each family the ratio can approach zero. The observables that change are different, as seen by writing $T_{\min}$ and $L_{\ph}$ in units of $2\pi M$.
+
+\begin{figure}[h]
+\centering\comparisonplot
+\caption{\small (a) Conformal family $\mathcal C$ and shell family $\mathcal S$. Open endpoints are limits. The dashed line marks $\Pp=1$. The filled points on the dotted line have $\Pp=\sqrt3/2$. (b) The areal radius for two conformal factors. The markers locate the circular photon orbit at $s=3M$.}
+\end{figure}
+
+\paragraph{Conformal family.}
+Multiply the Schwarzschild metric by $\Omega^2$, where $\Omega=1+\ell^2/s^2$ [2,3]. For $s>2M$ the optical potential $(1-2M/s)/s^2$ is unchanged. Its maximum is at $3M$. The areal radius becomes $R_{\rm ar}=s\Omega$. Setting $z=\ell^2/(9M^2)$ gives
+\[
+  \frac{T_{\min}}{2\pi M}=3\sqrt3,\qquad
+  \frac{L_{\ph}}{2\pi M}=3(1+z),\qquad \Pp=\frac{\sqrt3}{1+z}.
+\]
+Thus $\ell=3M$ gives the marked value. Requiring $R_{\rm ar}'\ge0$ on the whole exterior would force $\ell\le2M$ and $\Pp\ge9\sqrt3/13>1$.
+
+\paragraph{Shell family.}
+Here $M=7$, $Q^2=45$, and the areal radii of the horizon and photon ring are $9$ and $15$. A shell outside the ring changes the normalization of the inner clock relative to infinity. Its amplitude $b>0$ gives
+\[
+  \frac{T_{\min}}{2\pi M}=\frac{15}{7}\sqrt{\frac{15}{4(1+b)}},\qquad
+  \frac{L_{\ph}}{2\pi M}=\frac{15}{7}.
+\]
+At $b=4$, both observables are $5/14$ of those in the conformal example at the same mass and $z=1$. Light still has unit speed in a local orthonormal frame.
+
+\newpage
+\section{The location of the energy-condition violation}
+All statements use $8\pi T_{ab}=G_{ab}$ with signature $(-+++)$. The 2016 papers [2,3] studied conformal geometries. The application to Peng's conjecture is a deduction made here, with a specific metric taken as physical.
+
+For the conformal family, the density at the orbit and the tangential null sum at an arbitrary exterior point are
+\[
+  8\pi\widetilde\rho(3M)=\frac{4z^2}{27M^2(1+z)^4},\qquad
+  8\pi(\widetilde\rho+\widetilde p_\perp)=\frac{4\ell^2s(s-3M)}{(s^2+\ell^2)^3}.
+\]
+The sign of the density agrees with the correction in [4]. Despite the positive density at the ring, the second expression is negative on $2M<s<3M$. The null energy condition therefore fails arbitrarily close to the orbit.
+
+For the shell, take $F=(r-9)(r-5)/r^2$, $-g_{tt}=FH$ and $g_{rr}=1/F$ in areal radius. The smooth function $H$ equals $1+b$ up to $R>15$, falls strictly on $(R,R+d)$ and equals $1$ beyond it. The field equations give
+\[
+  8\pi\rho=\frac{45}{r^4},\qquad 8\pi(\rho+p_r)=\frac{F H'}{rH}.
+\]
+
+\begin{figure}[h]
+\centering\shellplot
+\caption{\small Clock factor and radial null sum for $b=4$, $R=27$, $d=6$. The point at $15$ marks the photon ring. Only the interval $27<r<33$ has a negative radial null sum.}
+\end{figure}
+
+All four standard energy conditions hold between the outer horizon and $R$, and again for $r\ge R+d$. For any $\varepsilon>0$, one choice $b=15/(4\varepsilon^2)$ gives $\Pp<\varepsilon$ for every $R>15$ and $d>0$. No microscopic source for the extra pressures has been established.
+
+\paragraph{Verification.}
+Lean verifies the shell calculation in coordinates. For the conformal metrics, Lean differentiates the profiles and evaluates reduced formulas. SymPy checks the reduction from the curvature. See [5] for the code and the paper for the use of AI in this work.
+
+\medskip\begingroup\small\parindent=0pt\parskip=2pt
+[1] Y. Peng, \src{2612.07848v1\#page=4}{arXiv:2612.07848v1}, Eq.~(19), 2026.\par
+[2] L. Modesto and L. Rachwa{\l}, \src{1605.04173v1\#page=21}{arXiv:1605.04173v1}, Eq.~(115), 2016.\par
+[3] C. Bambi, L. Modesto and L. Rachwa{\l}, \src{1611.00865v1\#page=5}{arXiv:1611.00865v1}, Eqs.~(21), (46), 2016.\par
+[4] C. Lan, Y.-G. Miao and Y.-X. Zang, \src{2109.13556\#page=29}{Eur. Phys. J. C \textbf{82}, 231}, Eq.~(78), 2022.\par
+[5] E. Bunel Horriere, Lean 4 proofs, v1.1.0, Zenodo, \proofs.\par
+\endgroup
+\end{document}

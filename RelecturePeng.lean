@@ -1,7 +1,7 @@
 import Peng
 import Lean.Util.CollectAxioms
 
-/- Supplementary, independent checks for commit 3a80f8eb.
+/- Independent checks for the original rational profile and an exterior criterion.
    The original definitions are imported, not duplicated. As in Peng.Matter,
    the stress components below include the factor 8π. -/
 noncomputable section
@@ -15,12 +15,7 @@ theorem second_A (b r : ℝ) (hr : 9 < r) :
   have hp : 0 < r := by linarith
   have i := hasDerivAt_id' r
   have x := i.sub_const 15
-  have f₂ : HasDerivAt dF ((270 - 28*r)/r^4) r := by
-    have hz : (fun y : ℝ => y^3) r ≠ 0 := by dsimp; positivity
-    apply (((i.const_mul 14).sub_const 90).div (i.pow 3) hz).congr_deriv
-    norm_num
-    field_simp
-    ring
+  have f₂ := dF_deriv hr
   have h₂ : HasDerivAt (dH b) (4*b*(r-15)^2*(5*(r-15)^4-3)/(1+(r-15)^4)^3) r := by
     have hz : ((1:ℝ)+(r-15)^4)^2 ≠ 0 := by positivity
     apply (((x.pow 3).const_mul (-4*b)).div (((x.pow 4).const_add 1).pow 2) hz).congr_deriv

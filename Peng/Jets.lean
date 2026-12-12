@@ -22,6 +22,15 @@ theorem F_deriv (hr : 9 < r) : HasDerivAt F (dF r) r := by
   field_simp
   ring
 
+theorem dF_deriv (hr : 9 < r) : HasDerivAt dF ((270 - 28*r)/r^4) r := by
+  have hp : 0 < r := by linarith
+  have i := hasDerivAt_id' r
+  have hz : (fun y : ℝ => y^3) r ≠ 0 := by dsimp; positivity
+  apply (((i.const_mul 14).sub_const 90).div (i.pow 3) hz).congr_deriv
+  norm_num
+  field_simp
+  ring
+
 theorem H_deriv (b r : ℝ) : HasDerivAt (H b) (dH b r) r := by
   have ht := (((hasDerivAt_id' r).sub_const 15).pow 4).const_add 1
   have hz : (1:ℝ) + (r-15)^4 ≠ 0 := by positivity
@@ -34,10 +43,7 @@ theorem A_deriv (b : ℝ) (hr : 9 < r) : HasDerivAt (A b) (dA b r) r :=
   (F_deriv hr).mul (H_deriv b r)
 
 theorem dF_ring : HasDerivAt dF (-2/675) 15 := by
-  have hi := hasDerivAt_id' (15:ℝ)
-  have hz : (fun x : ℝ => x^3) 15 ≠ 0 := by norm_num
-  have h := ((hi.const_mul 14).sub_const 90).div (hi.pow 3) hz
-  convert h using 1
+  convert dF_deriv (show (9:ℝ) < 15 by norm_num) using 1
   norm_num
 
 theorem dH_ring (b : ℝ) : HasDerivAt (dH b) 0 15 := by
@@ -67,5 +73,35 @@ theorem dH_negative (hb : 0 < b) (hr : 15 < r) : dH b r < 0 := by
   exact div_neg_of_neg_of_pos
     (mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (by norm_num) hb) (by positivity))
     (by positivity)
+
+/-- For any differentiable lapse coefficient, the two equatorial null-circle
+    equations are equivalent to stationarity and the angular-speed law. -/
+theorem circular_iff_stationary {a : ℝ → ℝ} {a' r ω : ℝ}
+    (hr : 9 < r) (ha : HasDerivAt a a' r) :
+    -a r + r^2 * ω^2 = 0 ∧ a' = 2*r*ω^2 ↔
+    deriv (fun s => a s / s^2) r = 0 ∧ ω^2 = a r / r^2 := by
+  have hp : 0 < r := by linarith
+  have hz : (fun x : ℝ => x ^ 2) r ≠ 0 := by dsimp; positivity
+  rw [(ha.fun_div ((hasDerivAt_id' r).fun_pow 2) hz).deriv]
+  norm_num
+  field_simp
+  simp only [hp.ne', or_false, mul_eq_zero, false_or]
+  constructor
+  · rintro ⟨hn, hg⟩
+    constructor
+    · linear_combination 2 * hn + r * hg
+    · linarith
+  · rintro ⟨hd, hv⟩
+    constructor
+    · linarith
+    · apply mul_left_cancel₀ hp.ne'
+      linear_combination hd - 2 * hv
+
+theorem circular_of_stationary {a : ℝ → ℝ} {a' r : ℝ}
+    (hr : 9 < r) (ha : HasDerivAt a a' r) (hp : 0 < a r / r^2)
+    (hs : deriv (fun s => a s / s^2) r = 0) :
+    let ω := Real.sqrt (a r / r^2)
+    0 < ω ∧ -a r + r^2 * ω^2 = 0 ∧ a' = 2*r*ω^2 :=
+  ⟨Real.sqrt_pos.mpr hp, (circular_iff_stationary hr ha).mpr ⟨hs, Real.sq_sqrt hp.le⟩⟩
 
 end Peng

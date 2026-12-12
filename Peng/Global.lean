@@ -108,38 +108,21 @@ theorem past_eq (hb : 0 < b) (R d : ℝ) :
     exact (past_only_exterior hb h hend).trans_eq hr
   · exact exterior_in_past hb R d
 
+/-- An open continuous coordinate pulls the boundary of a half-line
+back to its level set. Use this for both r = 9 and x = 0. -/
+theorem frontier_superlevel {X : Type*} [TopologicalSpace X] {f : X → ℝ}
+    (ho : IsOpenMap f) (hc : Continuous f) (a : ℝ) :
+    frontier {p | a < f p} = {p | f p = a} := by
+  change frontier (f ⁻¹' Ioi a) = f ⁻¹' {a}
+  rw [← ho.preimage_frontier_eq_frontier_preimage hc, frontier_Ioi]
+
 /-- Topological boundary in the full product of time, positive radius and
     direction. In particular every v and every direction at r = 9 occurs. -/
 theorem horizon_eq (hb : 0 < b) (R d : ℝ) :
     frontier (causalPast b R d) = {p : Event | radius p = 9} := by
   rw [past_eq hb]
-  have hc : Continuous radius := continuous_subtype_val.comp (continuous_snd.fst)
-  have hopen : IsOpen {p : Event | 9 < radius p} := isOpen_lt continuous_const hc
-  have hclosed : IsClosed {p : Event | 9 ≤ radius p} := isClosed_le continuous_const hc
-  rw [frontier, hopen.interior_eq]
-  ext p
-  constructor
-  · rintro ⟨hcl,hnot⟩
-    have hh : 9 ≤ radius p := closure_minimal
-      (fun q (hq : 9 < radius q) => hq.le) hclosed hcl
-    exact le_antisymm (not_lt.mp hnot) hh
-  · intro hp
-    change radius p = 9 at hp
-    refine ⟨?_, not_lt.mpr hp.le⟩
-    let shift : ℝ → Event := fun y => (p.1,
-      ⟨radius p + max y 0, show 0 < radius p + max y 0 from
-        add_pos_of_pos_of_nonneg (show 0 < radius p from p.2.1.property) (le_max_right y 0)⟩, p.2.2)
-    have hcont : Continuous shift := by unfold shift; fun_prop
-    have hz : shift 0 = p := by
-      simp [shift, radius]
-    have hlim : Tendsto shift (𝓝[>] 0) (𝓝 p) := by
-      simpa only [hz] using (hcont.continuousAt (x := 0)).continuousWithinAt
-        (s := Ioi 0) |>.tendsto
-    apply mem_closure_of_tendsto hlim
-    filter_upwards [self_mem_nhdsWithin] with y hy
-    change (0:ℝ) < y at hy
-    change 9 < radius p + max y 0
-    rw [hp, max_eq_left hy.le]
-    exact lt_add_of_pos_right _ hy
+  have ho : IsOpenMap radius :=
+    isOpen_Ioi.isOpenMap_subtype_val.comp (isOpenMap_fst.comp isOpenMap_snd)
+  exact frontier_superlevel ho (continuous_subtype_val.comp continuous_snd.fst) 9
 
 end Peng.Shell

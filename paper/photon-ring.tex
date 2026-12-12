@@ -1,210 +1,233 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
-\usepackage{amsmath,amssymb,amsthm,graphicx,xcolor,fancyhdr}
-\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage[margin=29mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={A photon-ring period bound and a distant shell of anisotropic stress},
-  pdfsubject={Research draft for independent review}}
-\definecolor{ink}{HTML}{15283C}
-\definecolor{teal}{HTML}{006B6A}
-\definecolor{slate}{HTML}{4A5E71}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{slate} Black holes \enspace / \enspace Photon rings}
-\fancyhead[R]{\small\sffamily\color{slate}12 December 2026}
-\fancyfoot[L]{\small\sffamily\color{slate}Research draft \enspace / \enspace Awaiting independent review}
-\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
-\renewcommand{\headrulewidth}{0.2pt}
-\linespread{1.09}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\setlength{\emergencystretch}{1.2em}
-\newcommand{\sect}[2]{\par\medskip{\Large\bfseries\color{ink}\textcolor{teal}{#1}\quad #2}\par\smallskip}
-\newcommand{\subt}[1]{\par\smallskip\textbf{\color{teal}#1}\quad}
-\newcommand{\ring}{r_{\rm ph}}
-\newcommand{\ratio}{\mathcal P}
+  pdfauthor={Emile BUNEL HORRIERE},pdfsubject={General relativity, photon rings and energy conditions}}
+\input{figures.tex}
+\newcommand{\Pp}{\mathcal P}
 \newcommand{\dd}{\mathrm d}
+\newcommand{\ph}{\mathrm{ph}}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
-\newcommand{\eqn}[1]{Eq.~\eqref{#1}}
-\newcommand{\rn}{Reissner--Nordstr\"om}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parskip}{3pt}
+\linespread{1.045}
 \raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
 \begin{document}
-{\fontsize{23}{26}\selectfont\bfseries\color{ink}\raggedright
-A photon-ring period bound\\
-and a distant shell of anisotropic stress\par}
-\medskip
-\textbf{Abstract.}
-Peng's conjecture (19) \cite{peng} compares the shortest orbital period measured at infinity with the proper circumference of the corresponding photon ring. We examine its literal local-density hypothesis. In a static, spherically symmetric spacetime the ratio can be arbitrarily small even when the four usual pointwise energy conditions hold from the outer horizon to any prescribed radius beyond the ring. A smooth shell of independently chosen position and width contains all violations. The effective static density remains positive throughout the exterior. We also derive a failure of the local bound from previously published conformal geometries. No microscopic model of the shell is assumed.
-
-\sect{1}{Statement and scope}
-Use $G=c=1$, signature $(-+++)$ and $8\pi T_{ab}=G_{ab}$. The stationary Killing field is unit normalized at infinity. Let $T_{\min}$ be the minimum period of an exterior circular light orbit around the centre and $L_{\rm ph}$ the proper circumference of that orbit on a static time slice. By spherical symmetry the orbital plane may be chosen equatorial. At fixed exterior radius the equatorial null period bounds the duration of a causal equatorial circuit from below. We exclude forced small circles at arbitrary latitudes.
-
-\textbf{Proposition.} Fix a length unit. For every $b>0$, $R>15$ and $d>0$ there is an asymptotically flat static spherical black-hole exterior with ADM mass $7$, outer horizon at areal radius $9$, and a unique exterior photon sphere at $15$. It satisfies
-\begin{equation}\label{main}
- \ratio:=\frac{T_{\min}}{L_{\rm ph}}=\sqrt{\frac{15}{4(1+b)}} ,
- \qquad 8\pi\rho=\frac{45}{r^4}\quad (r>9).
-\end{equation}
-The null, weak, dominant and strong energy conditions hold for $9<r\le R$ and $r\ge R+d$. The radial null energy condition fails at every $R<r<R+d$. In particular $\ratio<1$ iff $b>11/4$. Given any $\varepsilon>0$, choosing $b=15/(4\varepsilon^2)$ gives $0<\ratio<\varepsilon$ for every admissible position and width.
 
 \begin{center}
-\includegraphics[width=.95\linewidth]{profile.pdf}
+{\LARGE A photon-ring period bound and a distant\\[3pt]
+shell of anisotropic stress\par}
+\vspace{11pt}
+{\large Emile BUNEL HORRIERE\par}
+\vspace{5pt}
+12 December 2026
 \end{center}
-\vspace{-1.0em}
-{\small\textbf{Figure 1.} For $b=4$, $R=27$, $d=6$, the time factor $H$ defined in \eqn{metric} gives $\ratio=\sqrt{3}/2$. Only the shaded interval has $\rho+p_r<0$. The horizontal axis is areal radius.}
+
+\begin{abstract}
+We construct static spherical black holes for which the shortest orbital period measured at infinity tends to zero while the proper circumference of the photon ring stays fixed. The ADM mass, charge and horizon area also stay fixed. The static energy density is positive throughout the exterior. All violations of the four standard pointwise energy conditions are confined to a smooth shell whose position and width can be chosen independently of the ratio. This gives a counterexample to the local-density formulation of Peng's conjecture (19). We also derive arbitrarily small ratios from conformal metrics published in 2016 and identify the difference in their stress distributions.
+\end{abstract}
+
+\section{The local-density question}
+
+Peng \cite[Eq.~(19)]{peng} conjectures that nonnegative comoving energy density at a photon ring of a stationary axisymmetric black hole implies $T_{\min}\ge L_{\ph}$. Here $T_{\min}$ is the shortest orbital period measured in the time normalized at infinity, and $L_{\ph}$ is the proper circumference of the corresponding ring. We use $G=c=1$, signature $(-+++)$ and the effective stress tensor $T_{ab}=G_{ab}/(8\pi)$.
+
+Static spherical metrics are a subclass of the proposed domain. The proof in \cite[Eqs.~(6),(7)]{peng} for that symmetry assumes the additional relation $-g_{tt}=1/g_{rr}$ in areal radius. We allow two independent functions. This leaves the one-function theorem and the Kerr--Newman and G\"urses--G\"ursey results intact.
+
+\begin{theorem}\label{main}
+Fix a length unit. For every $b>0$, $R>15$ and $d>0$, there is an asymptotically flat static spherical black hole of mass $7$ and charge squared $45$ with horizon radius $9$ and a unique exterior photon sphere at $15$. The period ratio and static density satisfy
+\begin{equation}\label{ratio}
+ \Pp=\frac{T_{\min}}{L_{\ph}}=\sqrt{\frac{15}{4(1+b)}} ,
+ \qquad 8\pi\rho=\frac{45}{r^4}\quad (r>9).
+\end{equation}
+The null, weak, dominant and strong energy conditions hold for $9<r\le R$ and $r\ge R+d$. All four fail for $R<r<R+d$.
+\end{theorem}
+
+The ratio falls below unity precisely when $b>11/4$. For any $\varepsilon>0$, taking $b=15/(4\varepsilon^2)$ gives $0<\Pp<\varepsilon$ for every admissible $R,d$. The region in which the energy conditions hold may thus be prescribed before choosing the shell. Section~2 constructs the exterior, and Section~4 identifies its horizon.
 
 \newpage
-\sect{2}{A short deduction from earlier metrics}
-The local-density question already admits a useful test in a family studied in conformal gravity. We use these metrics as geometries with an effective Einstein tensor, independently of the field equations for which they were introduced. Modesto and Rachwa{\l} \cite{modesto} give the case $N=1$ below. See also Bambi et al.\ \cite{bambi} and Toshmatov et al.\ \cite{tosh}. With $M,\ell>0$, $s>2M$ and integer $N\ge1$, set
-\begin{equation}
- f=1-\frac{2M}{s},\qquad \Omega=\left(1+\frac{\ell^2}{s^2}\right)^N,\qquad
- \widetilde g=\Omega^2\left(-f\,\dd t^2+\frac{\dd s^2}{f}+s^2\dd\omega_2^2\right),
-\end{equation}
-where $\dd\omega_2^2$ is the unit sphere metric. The conformal factor is positive, regular across the future horizon in ingoing coordinates, and tends to one at infinity. It preserves causal cones and the chosen asymptotic end. The time coordinate retains its normalization.
+\section{The shell and the shortest orbit}
 
-\subt{The two observables transform differently.}
-The ratio $-\widetilde g_{tt}/\widetilde g_{\phi\phi}=f/s^2$ on the equator is unchanged. Its maximum is at $s=3M$. The areal radius there is $3M\Omega(3M)$. This distinction also follows from the optical invariance discussed by AlShehri \cite{rigidity}. Thus with $z=\ell^2/(9M^2)$,
-\begin{equation}\label{conformal}
- T_{\min}=6\pi\sqrt3\,M,\qquad L_{\rm ph}=6\pi M(1+z)^N,\qquad
- \ratio=\frac{\sqrt3}{(1+z)^N}.
-\end{equation}
-
-\subt{The density sign matters.}
-Write $\sigma=\log\Omega$ and take primes with respect to $s$. In the static eigenframe a direct curvature calculation gives
-\begin{align}
- 8\pi\widetilde\rho
- &= -e^{-2\sigma}\big[2f\sigma''+(f'+4f/s)\sigma'+f(\sigma')^2\big],\\
- 8\pi\widetilde\rho(3M)
- &= \frac{4N(2-N)z^2}{27M^2(1+z)^{2N+2}}.\label{confdensity}
-\end{align}
-This sign agrees with the correction by Lan, Miao and Zang \cite{lan}, Eq.~(78). At $N=1$ and $\ell^2=8M^2$, the density is strictly positive and $\ratio=9\sqrt3/17<1$. At $N=2$ the density vanishes on the ring and $\ell=2M$ gives $\ratio=81\sqrt3/169<1$. The density hypothesis in \cite{peng} allows equality. The comparison with conjecture (19) is a deduction here. The metrics and density correction predate that conjecture.
-
-\subt{Why give a second construction?}
-The areal radius $s\Omega(s)$ can turn around outside the horizon. For $N=1$ its derivative is $1-\ell^2/s^2$. In the two examples the ring is causally exterior ($3M>2M$), even though its areal radius is smaller than the horizon's. The respective radii are $17M/3<6M$ and $169M/27<8M$. This makes the conformal argument sensitive to any extra assumption on the radial coordinate.
-
-The construction below uses a global exterior areal coordinate, fixes both the area of the horizon and the circumference of the ring, and locates precisely the entire region where the energy conditions fail. Its mechanism is the change of the clock rate across a shell, familiar from earlier shell calculations \cite{visser,macedo}.
-
-\newpage
-\sect{3}{Construction and causal geometry}
-In the exterior $r>9$, with $r$ the areal radius, take
+In the exterior $r>9$ set
 \begin{equation}\label{metric}
  g=-A\,\dd t^2+F^{-1}\dd r^2+r^2\dd\omega_2^2,\qquad
- F=\frac{(r-9)(r-5)}{r^2},\qquad A=FH.
+ F=\frac{(r-9)(r-5)}{r^2},\qquad A=FH ,
 \end{equation}
-Define $q(x)=e^{-1/x}$ for $x>0$ and $q(x)=0$ otherwise. Set
+where $\dd\omega_2^2$ is the metric of the unit sphere. Write $q(x)=\exp(-1/x)$ for $x>0$ and $q(x)=0$ otherwise. Define
 \begin{equation}\label{cut}
  S(x)=\frac{q(x)}{q(x)+q(1-x)},\qquad
- H(r)=1+b\,S\left(\frac{R+d-r}{d}\right).
+ H(r)=1+b\,S\!\left(\frac{R+d-r}{d}\right).
 \end{equation}
-All right derivatives of $q$ at zero vanish, since each is an exponential times a polynomial in $1/x$. The denominator is positive everywhere. Hence $H$ is smooth, equals $1+b$ up to $R$ and equals $1$ from $R+d$ onwards. All derivatives of positive order vanish at the joins. Within $0<x<1$,
-\[
- S'(x)=S(x)(1-S(x))\big[x^{-2}+(1-x)^{-2}\big]>0.
-\]
-Thus $H'<0$ precisely on the open shell. There is no distributional surface layer. In the interior of each plateau the metric is locally \rn{} with $M=7$ and $Q^2=45$ after the constant rescaling $\widetilde t=\sqrt H\,t$. At either join all metric derivatives match the corresponding constant-$H$ expression, although every open neighbourhood of the join intersects the shell. Only the outer clock is normalized at infinity. The ADM mass is $7$.
+All right derivatives of $q$ vanish at zero. The denominator of $S$ is positive, and $S'=S(1-S)[x^{-2}+(1-x)^{-2}]$ on $(0,1)$. Thus $H$ is smooth, falls strictly from $1+b$ to $1$ in the open shell, and is constant elsewhere. There is no distributional surface stress. On each constant region the change of time $\widetilde t=\sqrt H\,t$ gives the Reissner--Nordstr\"om metric with $M=7$ and $Q^2=45$. Only the outer clock is normalized at infinity. Such clock offsets occur in earlier shell models \cite{visser,macedo}.
 
-\subt{The event horizon relative to the chosen end.}
-Extend to $\mathbb R_v\times(0,\infty)_r\times S^2$ using
-\begin{equation}
- g=-FH\,\dd v^2+2\sqrt H\,\dd v\,\dd r+r^2\dd\omega_2^2,\qquad
- \dd v=\dd t+\frac{\dd r}{F\sqrt H}\quad (r>9).
-\end{equation}
-The radial block has determinant $-H<0$. Orient time by the future null fields $N=-\partial_r$ and $K=\partial_v+(F\sqrt H/2)\partial_r$, with $g(N,K)=-\sqrt H$. Taking inner products with both fields gives $\dot v\ge0$ and $\dot r\le(F\sqrt H/2)\dot v$ along any future causal curve. For $r\ge9$, $F\sqrt H/2\le (1+b)(r-9)$. From a last crossing of $9$ to any proposed exterior endpoint, the absolutely continuous function $(r-9)e^{-(1+b)v}$ would be nonincreasing, since its derivative is nonpositive almost everywhere. It cannot start at zero and end positive.
+\begin{figure}[h]
+\centering\shellplot
+\caption{\small An example with $b=4$, $R=27$, $d=6$. The point at $r=15$ marks the photon ring. The guides at $27$ and $33$ delimit the shell. The logarithmic derivative $H'/H$ in panel (b) equals the indicated stress combination by \eqref{nec}. The abscissa is areal radius in the length unit of Theorem~\ref{main}.}
+\end{figure}
 
-Conversely, from any exterior point a future radial ray with constant angles and constant $u_{\rm ret}$, where $\dd u_{\rm ret}=\dd v-2\dd r/(F\sqrt H)$, reaches future null infinity. Near $x=1/r=0$ the conformal metric is
+For a circular equatorial trajectory with $w=\dd\phi/\dd t$, causality requires $r^2w^2\le A$. Equality gives $w^2=V(r)$, where $V=A/r^2$. The remaining radial geodesic equation is $A'=2rw^2$, equivalent to $V'=0$. The time and azimuthal equations hold for constant $w$ with affine parameter $t$, and the polar equation holds at the equator. With $W=F/r^2$,
 \[
- x^2g=-x^2(1-9x)(1-5x)\,\dd u_{\rm ret}^2+2\,\dd u_{\rm ret}\,\dd x+\dd\omega_2^2 .
-\]
-For an explicit completion set $D(r)=\int_{15}^r 2\,\dd s/(F(s)\sqrt{H(s)})$ on $r>9$. Take $\chi=0$ on $r\le10$ and $\chi=S(r-10)D(r)$ on $r>10$. This smooth shift embeds the physical region as $x>0$ in $\mathbb R\times\mathbb R\times S^2$ by
-\[
- (v,r,n)\longmapsto(\tau,x,n)=(v-\chi(r),1/r,n).
-\]
-Its inverse uses $r=1/x$ and $v=\tau+\chi(1/x)$. At the boundary $x=0$ the normal is $\partial_\tau$, tangent and null. Near it $\tau=u_{\rm ret}$ and the conformal radial determinant is $-1$. This is the future end since the future outgoing rays approach it at fixed $(\tau,n)$ with decreasing $x$. Each such ray extends smoothly to the boundary in the conformal chart.
-
-The physical affine length diverges since $\dd\lambda/\dd r=\sqrt H/E$ for positive Killing energy $E$. Reaching this boundary requires arbitrarily large physical radius. The barrier excludes every starting point at $r\le9$ and the rays include every point at $r>9$. Hence $J^-(\mathcal I^+)\cap\mathcal M=\{r>9\}$ for this end, with boundary $r=9$. No classification of maximal extensions is needed.
-\newpage
-\sect{4}{Orbit and matter}
-\subt{The unique exterior photon sphere.}
-A circular equatorial trajectory with $w=\dd\phi/\dd t$ is causal only if $r^2w^2\le A$. The null period is $T(r)=2\pi/\sqrt{V(r)}$, with $V=A/r^2$. At equality the radial geodesic equation is $A'=2rw^2$, or equivalently $V'=0$. At fixed radius the null condition fixes $|w|>0$, so $w$ is constant along a regular circle. With $t$ as affine parameter, the time and azimuthal equations then hold and the polar equation vanishes at the equator. A nonradial circular geodesic is a great circle up to rotation. For $W=F/r^2$,
-\begin{equation}
  W'=-\frac{2(r-6)(r-15)}{r^5}, \qquad V'=HW'+H'W .
-\end{equation}
-For $9<r<15$, $H$ is constant and $W'>0$. For $r>15$, $W'<0$ and $H'\le0$. Thus $V$ has a single exterior stationary point, a strict global maximum at $15$, with $V''(15)=-2(1+b)/84375<0$. The orbit is unstable. For an exterior equatorial causal circuit, $|\dd\phi/\dd t|\le\sqrt{V(15)}$. Even with varying radius and changes of direction, $|\Delta\phi|\ge 2\pi$ therefore takes at least $2\pi/\sqrt{V(15)}$. Since $F(15)=4/15$ and $L_{\rm ph}=30\pi$, this proves \eqn{main}. Locally, $\sqrt{A(15)}\,T_{\min}=L_{\rm ph}$, so the measured speed of light is one.
+\]
+Thus $V'>0$ for $9<r<15$ and $V'<0$ for $r>15$. The unique maximum is nondegenerate, with $V''(15)=-2(1+b)/84375$. Even at variable radius, $|\dd\phi/\dd t|\le\sqrt{V(15)}$ almost everywhere on any absolutely continuous exterior equatorial causal path parametrized by $t$. A net winding $|\Delta\phi|\ge2\pi$ takes at least $2\pi/\sqrt{V(15)}$, attained by the circular null geodesic. Since $F(15)=4/15$ and $L_{\ph}=30\pi$, this proves \eqref{ratio} for the period. Locally $\sqrt{A(15)}\,T_{\min}=L_{\ph}$.
 
-\subt{The stress tensor.}
-Write $u=\tfrac12\log H$. In the static orthonormal frame $T_{\hat a\hat b}=\operatorname{diag}(\rho,p_r,p_\perp,p_\perp)$. The Einstein equations give
+\newpage
+\section{Stress tensor and exterior assumptions}
+
+Write $u=\tfrac12\log H$. In a static orthonormal frame $T_{\hat a\hat b}=\operatorname{diag}(\rho,p_r,p_\perp,p_\perp)$. The Einstein equations give
 \begin{align}
- 8\pi\rho &= (1-F-rF')/r^2=45/r^4,\\
- 8\pi(\rho+p_r)&=2Fu'/r=FH'/(rH),\label{nec}\\
- 8\pi p_\perp &=45/r^4+F(u''+u'^2)+(3F'/2+F/r)u'.
+ 8\pi\rho &= (1-F-rF')/r^2=45/r^4, \label{density}\\
+ 8\pi(\rho+p_r)&=2Fu'/r=FH'/(rH), \label{nec}\\
+ 8\pi p_\perp &=45/r^4+F(u''+u'^2)+(3F'/2+F/r)u'. \label{angular}
 \end{align}
-The Misner--Sharp mass $m=r(1-F)/2=7-45/(2r)$ satisfies $m'=4\pi r^2\rho$. Its integration constant is fixed by $m(9)=9/2$, avoiding any integral through the singular centre. On both plateaux and at their edges $u'=u''=0$, so $p_r=-\rho$ and $p_\perp=\rho$. All four conditions hold, with radial null saturation. At the ring $8\pi\rho=1/1125$. For every unit timelike $U$ there,
+The Misner--Sharp mass $m=r(1-F)/2=7-45/(2r)$ obeys $m'=4\pi r^2\rho$ with $m(9)=9/2$. Integrating from the horizon avoids an integral through the singular centre.
+
+On the plateaux and at both joins $u'=u''=0$, so $p_r=-\rho$ and $p_\perp=\rho$. The four pointwise energy conditions follow, with equality in the radial null condition. At $r=15$ one has $8\pi\rho=1/1125$ and the static unit vector $U_0=A^{-1/2}\partial_t$ is a timelike eigenvector, $G^a{}_b U_0^b=-8\pi\rho U_0^a$. Every unit timelike observer $U$ there measures
 \[
  T(U,U)=\rho\big(1+2[(U^{\hat\theta})^2+(U^{\hat\phi})^2]\big)>0 .
 \]
-In particular $U_0=A^{-1/2}\partial_t$ is a unit comoving eigenvector with $G^a{}_b U_0^b=-8\pi\rho U_0^a$. In the shell \eqn{nec} is strictly negative. The four conditions all fail there.
+Inside the shell \eqref{nec} is strictly negative. A radial null vector therefore violates the null energy condition, and the other three conditions fail as well.
 
-\subt{What sources the metric?}
-Take the two-form $\mathcal F=\sqrt{45}\,e^u r^{-2}\dd v\wedge\dd r$. It and its dual $\pm\sqrt{45}\sin\theta\,\dd\theta\wedge\dd\phi$ are closed. Its Maxwell stress accounts for the $45/r^4$ terms with the signs above. The remaining stress is separately conserved by the contracted Bianchi identity. It has zero static density and anisotropic pressures, with radial support $[R,R+d]$. The Maxwell description extends through the horizon in the regular chart. We make no claim of a stable microscopic realization of the residual stress.
+In Peng's notation \cite[Eqs.~(15)--(18)]{peng}, the angular shift vanishes and $\alpha=\sqrt{A}$. The criterion for $\Pp\ge1$ then reduces to $A(15)\le1$. In our family $A(15)=4(1+b)/15$ even though $\rho(15)$ is independent of $b$. At $b=4$, $T_{\min}=15\pi\sqrt3$ and $\Pp=\sqrt3/2$.
 
-\newpage
-\sect{5}{What an exterior assumption controls}
-For the metric \eqn{metric} the angular shift in Peng's Eqs.~(15)--(18) is zero, $C=r^2$ and $\alpha=\sqrt A$. The conjectured inequality requires $A(\ring)\le1$. In the family above, $A(15)=4(1+b)/15$. Static spherical metrics are a subclass of stationary axisymmetric metrics, and Eq.~(19) does not impose nonzero rotation or an exterior energy condition. The single-function static result in \cite{peng} imposes $A=F$. That result and the Kerr--Newman and G\"urses--G\"ursey results are unaffected.
-
-\subt{A sufficient hypothesis.}
-More generally assume a static spherical exterior with positive $F,H$ from the photon sphere outwards, $H(\infty)=1$, and $m(\ring)\ge0$. If $\rho+p_r\ge0$ throughout that region, \eqn{nec} gives $H'\ge0$. Thus $H(\ring)\le1$ and $F(\ring)\le1$. Consequently $\ratio\ge1$. This argument concerns static spherical exteriors. Yang and L\"u \cite{yang} impose exterior conditions in their shadow estimates. Walia et al.\ \cite{walia} discuss the dependence on exterior matter. We use the local Einstein equations directly. For this geometry the critical impact parameter is $1/\sqrt{V(\ring)}$, so its ratio to the areal photon radius equals $\ratio$.
-
-\subt{A nonlocal effect.}
-In the family \eqn{cut}, \eqn{nec} integrates to
-\begin{equation}
- \int_{15}^{\infty}\frac{4\pi r(\rho+p_r)}{F}\,\dd r
- = u(\infty)-u(15)=-\tfrac12\log(1+b).
-\end{equation}
-The integral remains fixed as the shell moves out. A different integral can be small. For an outgoing radial null ray with Killing energy $E=1$ and affine tangent $k$, $\dd\lambda=e^u\dd r$ and $T(k,k)=(\rho+p_r)e^{-2u}/F$. For one passage,
-\begin{equation}\label{cross}
- 0<-\int_{\rm shell}T(k,k)\,\dd\lambda
- =\frac{1}{4\pi}\int_R^{R+d}\frac{(e^{-u})'}{r}\,\dd r
- \le\frac{1-(1+b)^{-1/2}}{4\pi R}.
-\end{equation}
-The bound follows from $(e^{-u})'>0$ in the shell. This is a finite segment with fixed affine normalization. It gives no averaged null energy condition on complete geodesics and no bound on the total amount of exotic stress.
-
-\subt{Size of the pressures.}
-Let $C_j=\sup|S^{(j)}|$ for $j=1,2$, finite by smoothness and compact support of the derivatives. Since $H\ge1$,
+\subsection{Source of the anisotropic pressure}
+In the advanced coordinates of Section~4 the two-form
 \[
- |u'|\le \frac{b C_1}{2d},\qquad |u''|\le \frac{b C_2+b^2 C_1^2}{2d^2}.
+ \mathcal F=\sqrt{45}\,e^u r^{-2}\dd v\wedge\dd r
 \]
-Take $b=n$, $d=n^2$, $R=n^3$ for integers $n\ge3$. Then $0<F<1$ and $0<F'<14/r^2$ in the shell. Equations (11)--(12) give residual static pressures uniformly $O(n^{-2})$ or smaller, while $d/R\to0$ and $\ratio\to0$. This estimate is frame dependent.
+and its dual $\pm\sqrt{45}\sin\theta\,\dd\theta\wedge\dd\phi$ are closed. The Maxwell stress accounts for the $45/r^4$ terms in \eqref{density}--\eqref{angular}. The contracted Bianchi identity makes the remaining stress separately conserved. It has zero static density and anisotropic pressures supported on $[R,R+d]$. The Maxwell field extends through the horizon. A stable microscopic source for the residual stress remains an open physical requirement for any realization of this model.
 
-\subt{Interpretation.}
-Every finite inner region can be left locally isometric to the same charged black hole while the distant normalization changes the period-to-circumference ratio. The mass, charge, horizon area and ring circumference are fixed. The limit $R\to\infty$ at fixed $b$ is nonuniform at infinity. The limiting inner metric would require a new normalization of time and does not provide a shell-free counterexample.
+\subsection{A sufficient exterior condition}
+More generally, suppose $F,H>0$ from the photon sphere outwards, $H(\infty)=1$ and $m(r_{\ph})\ge0$. If $\rho+p_r\ge0$ throughout that interval, the identity $8\pi(\rho+p_r)=FH'/(rH)$ gives $H'\ge0$. Hence $H(r_{\ph})\le1$ and $F(r_{\ph})\le1$, so $\Pp=1/\sqrt{A(r_{\ph})}\ge1$. This argument concerns static spherical exteriors in areal radius. Related assumptions on exterior matter occur in shadow estimates \cite{yang,walia}. The critical impact parameter is $1/\sqrt{V(r_{\ph})}$, so its ratio to the areal photon radius equals $\Pp$.
 
 \newpage
-\sect{6}{Verification and provenance}
-\subt{Formal scope.}
-The Lean 4.24.0 project uses Mathlib v4.24.0. In \texttt{Peng.Verified}, \texttt{counterexample} and \texttt{arbitrarily\_small} give the case $b=4$ and the uniform family. In the static chart ($r>9$, $\sin\theta\ne0$), Lean derives the connection, Ricci and Einstein tensors from the metric, verifies the measured density and exhibits a null vector violating the energy condition inside the shell. The circular geodesic attains the least duration of a full equatorial winding, allowing variable radius.
+\section{The future end and the event horizon}
+Extend the metric to $\mathbb R_v\times(0,\infty)_r\times S^2$ by setting
+\begin{equation}\label{ingoing}
+ g=-FH\,\dd v^2+2\sqrt H\,\dd v\,\dd r+r^2\dd\omega_2^2,\qquad
+ \dd v=\dd t+\frac{\dd r}{F\sqrt H}\quad(r>9).
+\end{equation}
+The radial block has determinant $-H<0$. Choose the time orientation in which the two null fields $N=-\partial_r$ and $K=\partial_v+(F\sqrt H/2)\partial_r$ are future directed. Their inner product is $-\sqrt H$.
 
-For the ingoing model $\mathbb R\times(0,\infty)\times S^2$, Lean checks the coordinate overlap, open embedding, boundary and conformal rescaling near infinity. It identifies the boundary of the causal past of this end using locally absolutely continuous paths with finite limiting retarded time and direction at $1/r=0$. An outgoing radial ray from every exterior point satisfies the radial geodesic equations for all future affine parameters.
+\subsection{A one-way boundary}
+Taking inner products with $N$ and $K$ gives $\dot v\ge0$ and $\dot r\le(F\sqrt H/2)\dot v$ almost everywhere along a locally absolutely continuous future causal curve. For $r\ge9$ one has $F\sqrt H/2\le(1+b)(r-9)$. Suppose a curve starting at $r\le9$ reaches a point with $r>9$. Between its last crossing of $9$ and this endpoint the function
+\[
+ (r-9)\exp[-(1+b)v]
+\]
+is absolutely continuous with nonpositive derivative almost everywhere. It cannot start at zero and end positive.
 
-\subt{Reproduction.}
-Run \texttt{./verify.sh} with the pinned dependencies. The 70 axiom audits allow only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The 38 independent SymPy checks include Ricci, the ingoing Einstein tensor, the Maxwell decomposition and the conformal examples.
+\subsection{Access to future null infinity}
+On $r>9$ let
+\[
+ D(r)=\int_{15}^r\frac{2\,\dd s}{F(s)\sqrt{H(s)}},\qquad u_{\rm ret}=v-D(r).
+\]
+From every exterior point there is an outgoing null ray at fixed $u_{\rm ret}$ and fixed direction. With positive Killing energy $E$ its affine parameter obeys $\dd\lambda/\dd r=\sqrt H/E$, so its future affine length diverges.
 
-\subt{Limits.}
-The proof is in coordinates. The manifold interpretation, rotation to the equatorial plane, physical interpretation of the source, integral estimates and comparisons with earlier work remain arguments in the text.
+Use $\chi=0$ on $r\le10$ and $\chi=S(r-10)D(r)$ on $r>10$. This smooth shift embeds the physical region as $x>0$ in $\mathbb R\times\mathbb R\times S^2$ via
+\[
+ (v,r,n)\longmapsto(\tau,x,n)=(v-\chi(r),1/r,n).
+\]
+The inverse uses $r=1/x$ and $v=\tau+\chi(1/x)$. Near $x=0$, $\tau=u_{\rm ret}$ and the conformal metric is
+\[
+ x^2g=-x^2(1-9x)(1-5x)\,\dd\tau^2+2\,\dd\tau\,\dd x+\dd\omega_2^2 .
+\]
+The radial determinant is $-1$. The normal at $x=0$ is $\partial_\tau$, tangent and null. Outgoing rays extend to this boundary with finite $\tau$ and direction. Conversely, approaching this boundary requires arbitrarily large physical radius. The preceding barrier therefore yields
+\[
+ J^-(\mathcal I^+)\cap\mathcal M=\{r>9\},\qquad
+ \partial_{\mathcal M}(J^-(\mathcal I^+)\cap\mathcal M)=\{r=9\}.
+\]
+This completes the proof of Theorem~\ref{main} relative to the specified asymptotic end.
 
-\subt{Research assistance.}
-OpenAI Codex and GPT-6.3 Astra were used for the construction, mathematical reasoning, searches, code, drafting and adversarial review. This draft awaits human scientific review and author verification. No priority claim is made.
+\newpage
+\section{Comparison with conformal black holes}
 
-\par\medskip{\large\bfseries\color{ink}References}\par
+Consider the Schwarzschild metrics rescaled by a positive function $S_c=\Omega^2$ in \cite{modesto,bambi,tosh}. We use each metric as a geometry in general relativity with effective source $G_{ab}/(8\pi)$. The choice of physical rods and clocks in a Weyl-invariant theory is a separate issue \cite[v2, p.~5]{bambi}. For $M,\ell>0$, $s>2M$ and integer $N\ge1$, let
+\[
+ \widetilde g=\Omega^2\!\left[-f\,\dd t^2+\frac{\dd s^2}{f}+s^2\dd\omega_2^2\right],
+ \qquad f=1-\frac{2M}{s},\qquad \Omega=\left(1+\frac{\ell^2}{s^2}\right)^N.
+\]
+The conformal multiplier is regular at the future horizon in ingoing coordinates and tends to one at infinity. The causal cones and the normalization of time are preserved. The equatorial optical potential $f/s^2$ has derivative $2(3M-s)/s^4$ and a unique exterior maximum at $s=3M$. The areal radius is $R_{\rm ar}=s\Omega$, a distinction also made in \cite{rigidity}. With $z=\ell^2/(9M^2)$,
+\begin{equation}\label{conformal}
+ T_{\min}=6\pi\sqrt3\,M,\quad L_{\ph}=6\pi M(1+z)^N,\quad
+ \Pp=\frac{\sqrt3}{(1+z)^N}.
+\end{equation}
+
+\begin{figure}[h]
+\centering\comparisonplot
+\caption{\small (a) At fixed $M$, the conformal family $\mathcal C$ with $N=1$ varies the circumference. The shell family $\mathcal S$ varies the period. The dashed line marks $\Pp=1$. The dotted line joins the two filled examples with $\Pp=\sqrt3/2$, at $z=1$ and $b=4$. Open endpoints denote excluded limits. (b) For $N=1$ the markers at $s=3M$ locate the photon ring. At $\ell=3M$ it coincides with the minimum of the areal radius.}
+\end{figure}
+
+Writing $\sigma=\log\Omega$ and differentiating with respect to $s$ gives
+\begin{align}
+ 8\pi\widetilde\rho &=-e^{-2\sigma}\big[2f\sigma''+(f'+4f/s)\sigma'+f(\sigma')^2\big],\\
+ 8\pi\widetilde\rho(3M)&=\frac{4N(2-N)z^2}{27M^2(1+z)^{2N+2}}.\label{confdensity}
+\end{align}
+The sign agrees with the correction in \cite[Eq.~(78)]{lan}. The $N=1$ factor of \cite[Eq.~(115)]{modesto} already gives arbitrarily small $\Pp$ with strictly positive ring density. At $\ell=3M$, $\Pp=\sqrt3/2$ and $8\pi\widetilde\rho=1/(108M^2)$. For $N=2$ the density vanishes at the ring, as allowed by (19). For $N>2$ it is negative. The cases $N=1$, $z=8/9$ and $N=2$, $z=4/9$ give $9\sqrt3/17$ and $81\sqrt3/169$, respectively. Both violate the radial null condition at the ring.
+
+\newpage
+\section{Where the energy conditions fail}
+
+For $N=1$, $R_{\rm ar}'=1-\ell^2/s^2$. Requiring a globally increasing exterior areal radius forces $\ell\le2M$ and therefore $\Pp\ge9\sqrt3/13>1$. The smaller ratios in \eqref{conformal} use geometries in which the areal radius turns around. Even at $R_{\rm ar}'=0$ the calculation of \eqref{confdensity} in $s$ is regular.
+
+Other factors in \cite[p.~21]{modesto} illustrate what the energy conditions at one point can miss. For $S_c=1+(\ell/s)^n$ put $y=(\ell/3M)^n$. Then $\Pp^2=3/(1+y)$. For $n=4$ the density is $8\pi\widetilde\rho(3M)=4y(y-2)/[27M^2(1+y)^3]$, positive precisely when $\Pp<1$. For $n=5$, Eq.~(117) gives at the ring
+\[
+ 8\pi\widetilde\rho=\frac{5y(y-4)}{36M^2(1+y)^3},\qquad
+ \widetilde p_r=\widetilde\rho,\qquad \widetilde p_\perp=-\widetilde\rho.
+\]
+For $y>4$ all four energy conditions hold there. This deduction uses the exterior and its regular horizon and makes no assumption of central regularity for odd powers.
+
+For every decreasing conformal profile considered above, however,
+\begin{equation}
+ 8\pi(\widetilde\rho+\widetilde p_\perp)
+ =\frac{2(3M-s)}{s^2\Omega^2}\,\frac{\dd\log\Omega}{\dd s}<0
+ \qquad (2M<s<3M).
+\end{equation}
+Thus a tangential null violation occurs arbitrarily close to the orbit on its horizon side. In Theorem~\ref{main} the entire interval from just outside the horizon through any prescribed finite neighbourhood of the orbit can instead be kept locally isometric to a fixed charged black hole. This localization is the distinction between the constructions.
+
+\subsection{Moving the shell outwards}
+Integrating \eqref{nec} in the shell family gives
+\[
+ \int_{15}^{\infty}\frac{4\pi r(\rho+p_r)}{F}\,\dd r=-\tfrac12\log(1+b).
+\]
+The result is independent of $R$. For one outward null crossing with $E=1$, $\dd\lambda=e^u\dd r$ and $T(k,k)=(\rho+p_r)e^{-2u}/F$ yield a different integral,
+\[
+ 0<-\int_{\rm shell}T(k,k)\,\dd\lambda
+ =\frac1{4\pi}\int_R^{R+d}\frac{(e^{-u})'}r\,\dd r
+ \le\frac{1-(1+b)^{-1/2}}{4\pi R}.
+\]
+This finite segment does not test the averaged null energy condition on complete geodesics. With $C_j=\sup|S^{(j)}|$, \eqref{cut} gives $|u'|\le bC_1/(2d)$ and $|u''|\le(bC_2+b^2 C_1^2)/(2d^2)$. Taking $b=n$, $d=n^2$, $R=n^3$ for integers $n\ge3$, we have $0<F<1$ and $0<F'<14/r^2$ in the shell. The residual static pressures in \eqref{nec}--\eqref{angular} are uniformly $O(n^{-2})$ or smaller, while $d/R$ and $\Pp$ tend to zero. This estimate is frame dependent.
+
+At fixed $b$, sending $R$ to infinity leaves $H=1+b$ on each bounded inner region. The limit therefore requires a new normalization of time at infinity. It cannot provide a shell-free counterexample.
+
+\newpage
+\section{Verification and scope}
+
+The proofs and verification log are archived at \doi{10.5281/zenodo.25117553}. In the namespace \texttt{Peng.Verified}, the theorem \texttt{counterexample} gives the value at $b=4$ and \texttt{arbitrarily\_small} chooses one amplitude for every admissible location and width. The theorem \texttt{Peng.Comparison.shell\_localization} records the exact interval on which the energy conditions fail.
+
+For the shell, Lean derives the connection, Ricci tensor and mixed Einstein tensor from the metric on the regular exterior chart ($r>9$, $\sin\theta\ne0$). It checks the measured density, a radial null witness and the minimum over equatorial windings. In the ingoing model it verifies the coordinate overlap, open embedding, boundary, conformal rescaling near infinity and the causal past for the end of Section~4. The proof uses locally absolutely continuous curves with finite limiting retarded time and direction at $1/r=0$.
+
+For the conformal comparison, Lean differentiates the two selected profiles and evaluates reduced stress formulas. The reduction from curvature is checked separately in SymPy. The physical interpretation of the effective source, the use of spherical symmetry to choose an orbital plane, and the integral estimates remain analytic arguments. The paper does not classify maximal extensions or assert a microscopic realization.
+
+\paragraph{Reproducibility.} The archive fixes Lean and Mathlib at version 4.24.0 and SymPy at 1.14.0. Running \texttt{./verify.sh} builds the proofs, checks their axiom dependencies and runs the four-dimensional and spherical calculations.
+
+\paragraph{Author statement.} The author directed the investigation, reviewed the outputs and used Lean to verify the formal statements. OpenAI Codex and GPT-6.3 Astra assisted with the construction, mathematical reasoning, literature searches, code, drafting and review. An earlier draft received informal human review. The deductions from the metrics of 2016 are given for comparison, without a claim of priority.
+
 \begingroup\small
-\renewcommand{\section}[2]{}%
 \begin{thebibliography}{10}
 \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-\bibitem{peng} Y. Peng, \emph{Photon-sphere circumference bounds black-hole orbital periods}, \arx{2612.07848v1} (4 December 2026), pp.~1--4, Eqs.~(2)--(3), (6)--(7), (15)--(19).
-\bibitem{modesto} L. Modesto and L. Rachwa{\l}, \arx{1605.04173v1} (2016), p.~21, n.~11, Eq.~(115).
-\bibitem{bambi} C. Bambi, L. Modesto and L. Rachwa{\l}, \arx{1611.00865v1} (2016), Eqs.~(21), (46).
-\bibitem{tosh} B. Toshmatov et al., \arx{1702.06855v2} (2017), Eqs.~(4)--(6). For the sign see Ref.~\cite{lan}.
-\bibitem{rigidity} A. A. AlShehri, \href{https://doi.org/10.3390/universe12100292}{Universe \textbf{12}, 292 (2026)}, Theorem 1 and Eq.~(31).
-\bibitem{lan} C. Lan, Y.-G. Miao and Y.-X. Zang, \href{https://doi.org/10.1140/epjc/s10052-022-10200-8}{Eur. Phys. J. C \textbf{82}, 231 (2022)}, App.~A.2, Eq.~(78).
+\bibitem{peng} Y. Peng, \emph{Photon-sphere circumference bounds black-hole orbital periods}, \arx{2612.07848v1} (2026), Eqs.~(6), (7), (15)--(19).
 \bibitem{visser} M. Visser, \arx{hep-th/9203057} (1992), Eq.~(5.5).
 \bibitem{macedo} C. F. B. Macedo, L. C. S. Leite and L. C. B. Crispino, \arx{1511.08781v1} (2015), Eqs.~(50)--(52).
 \bibitem{yang} R.-Q. Yang and H. L\"u, \arx{2001.00027v3} (2020), Eqs.~(2.2), (2.5).
 \bibitem{walia} R. K. Walia, B. Georgiev and C.-k. Chan, \arx{2607.11840v2} (2026), Eq.~(5).
+\bibitem{modesto} L. Modesto and L. Rachwa{\l}, \arx{1605.04173v1} (2016), p.~21, Eqs.~(110), (115), (117).
+\bibitem{bambi} C. Bambi, L. Modesto and L. Rachwa{\l}, \arx{1611.00865v1} (2016), Eqs.~(17), (21), (46), (50)--(54). See also \arx{1611.00865v2} (2017), p.~5.
+\bibitem{tosh} B. Toshmatov et al., \arx{1702.06855v2} (2017), Eqs.~(4)--(6).
+\bibitem{rigidity} A. A. AlShehri, \href{https://doi.org/10.3390/universe12100292}{Universe \textbf{12}, 292 (2026)}, Theorem~1 and Eq.~(31).
+\bibitem{lan} C. Lan, Y.-G. Miao and Y.-X. Zang, \href{https://doi.org/10.1140/epjc/s10052-022-10200-8}{Eur. Phys. J. C \textbf{82}, 231 (2022)}, App.~A.2, Eq.~(78).
 \end{thebibliography}
 \endgroup
 \end{document}

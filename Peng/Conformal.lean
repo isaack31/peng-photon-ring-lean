@@ -66,7 +66,7 @@ theorem conformal_pullback (b : ℝ) (hd : 0 < d) (hr : 9 < r) (ho : R+d ≤ r)
   have hp : 0 < r := by linarith
   have hf := F_pos hr
   dsimp only [ingoing, radialPair, A, speed, compactPair, compactCoeff]
-  rw [outer b hd ho, Real.sqrt_one, (inv_coords b r hp).1]
+  rw [outer b hd ho, Real.sqrt_one, fInf_inv hp]
   field_simp
   ring
 

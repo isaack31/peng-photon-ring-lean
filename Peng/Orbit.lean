@@ -98,32 +98,10 @@ theorem circle_iff (hb : 0 < b) (hr : 9 < radius) :
 theorem circle_unique (hb : 0 < b) (hR : 15 < R) (hd : 0 < d) (hr : 9 < radius) :
     futureNullGeodesic b R d (circle radius ω φ₀) ↔
       radius = 15 ∧ ω ^ 2 = Shell.V b R d 15 := by
-  rw [circle_iff hb hr]
-  constructor
-  · rintro ⟨hn, hg⟩
-    have hp : 0 < radius := by linarith
-    have hz : (fun x : ℝ => x ^ 2) radius ≠ 0 := by dsimp; positivity
-    have ha : Shell.A b R d radius = radius ^ 2 * ω ^ 2 := by linarith
-    have hv : deriv (Shell.V b R d) radius = 0 := by
-      unfold Shell.V
-      rw [((Shell.A_deriv b R d hr).fun_div ((hasDerivAt_id' radius).fun_pow 2) hz).deriv]
-      rw [hg, ha, div_eq_zero_iff]
-      left
-      norm_num
-      ring
-    obtain ⟨hlt, _, hgt⟩ := Shell.derivative_sign hb hR hd hr
-    have he : radius = 15 := by
-      rcases lt_trichotomy radius 15 with h|h|h
-      · exact False.elim ((hlt h).ne' hv)
-      · exact h
-      · exact False.elim ((hgt h).ne hv)
-    subst radius
-    exact ⟨rfl, (eq_div_iff hz).mpr (by rw [ha, mul_comm])⟩
-  · rintro ⟨rfl, hω⟩
-    obtain ⟨_, hn, hg⟩ := Shell.geodesic hb hR hd
-    rw [Real.sq_sqrt (Shell.V_pos hb R d hr).le] at hn hg
-    rw [hω]
-    exact ⟨hn, hg⟩
+  rw [circle_iff hb hr, circular_iff_stationary hr (Shell.A_deriv b R d hr)]
+  change (deriv (Shell.V b R d) radius = 0 ∧ ω ^ 2 = Shell.V b R d radius) ↔ _
+  rw [Shell.stationary_iff hb hR hd hr]
+  exact and_congr_right (fun h => by rw [h])
 
 /-- The prograde null geodesic at 15 advances by exactly 2π in the
     normalized period. The azimuth here is a real lift of the angle. -/

@@ -77,28 +77,12 @@ theorem physical_image (b R d : ℝ) :
     refine ⟨(q.1 + shiftTime b R d q.2.1⁻¹, ⟨q.2.1⁻¹, inv_pos.mpr h⟩, q.2.2), ?_⟩
     simp [embedEvent, embedCoords, radius]
 
-theorem scri_eq (hb : 0 < b) (R d : ℝ) :
+/-- This boundary depends only on the image. Keep the positivity
+hypothesis in the public interface used for the physical embedding. -/
+theorem scri_eq (_hb : 0 < b) (R d : ℝ) :
     frontier (range (embedEvent b R d)) = {q : Ambient | q.2.1 = 0} := by
-  rw [frontier, (open_embedding hb R d).isOpen_range.interior_eq, physical_image]
-  have hc : IsClosed {q : Ambient | 0 ≤ q.2.1} :=
-    isClosed_le continuous_const continuous_snd.fst
-  ext q
-  constructor
-  · rintro ⟨hcl,hnot⟩
-    have h : 0 ≤ q.2.1 := closure_minimal
-      (show {p : Ambient | 0 < p.2.1} ⊆ {p | 0 ≤ p.2.1} from
-        fun p hp => (show (0:ℝ) < p.2.1 from hp).le) hc hcl
-    exact le_antisymm (not_lt.mp hnot) h
-  · intro hz
-    change q.2.1 = 0 at hz
-    refine ⟨?_, not_lt.mpr hz.le⟩
-    have hlim : Tendsto (fun x : ℝ => (q.1,x,q.2.2)) (𝓝[>] 0) (𝓝 q) := by
-      have hc : Continuous (fun x : ℝ => (q.1,x,q.2.2)) := by fun_prop
-      have he : (q.1,(0:ℝ),q.2.2) = q := by rw [← hz]
-      simpa only [he] using (hc.continuousAt (x := 0)).continuousWithinAt
-        (s := Ioi 0) |>.tendsto
-    apply mem_closure_of_tendsto hlim
-    exact self_mem_nhdsWithin
+  rw [physical_image]
+  exact frontier_superlevel (isOpenMap_fst.comp isOpenMap_snd) continuous_snd.fst 0
 
 /-- Curves with endpoints on the actual frontier of the embedded interior. -/
 def boundaryPast (b R d : ℝ) : Set Event :=
